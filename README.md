@@ -36,7 +36,7 @@ Provide prompt files in the `src/prompts` directory:
 nohup python src/file_translation.py --model deepseek-chat    --output_dir YOUR_DIR  --exp_name YOUR_EXP_NAME --llm1_prompt_file prompts/empty_prompt.txt  --llm2_prompt_file prompts/llm2_prompt_v5_eq.txt --mode similar --valid_file FinalDataset/valid_final_100.xlsx  --train_file FinalDataset/train_final_400.xlsx  --feed_num_step 1 --use_guideline_num 16 --gen_guideline_num 1
 ```
 
-This will run the translation and adaptive guideline learning process using a predefined training set (`train_final_400.xlsx`) and validation set (`valid_final_100.xlsx`), and store results in `FinalEXP/final400/ds-similar-111-0719/`.
+This will run the translation and adaptive guideline learning process using a predefined training set (`train_final_400.xlsx`) and validation set (`valid_final_100.xlsx`), and store results in `YOUR_DIR/`.
 
 ---
 
