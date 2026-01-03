@@ -1,0 +1,382 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For statements indicating a sequence of events where one set of conditions must hold until another set occurs, use the "until" operator (U) to represent the temporal relationship between the two sets of conditions.
+For statements that describe a sequence of conditions where one must hold until another eventually occurs, use the "until" operator to connect the initial condition with the eventual condition, ensuring the initial condition is maintained until the eventual condition is met.
+For conditions that must hold continuously after a certain event, use the globally operator (G) within the scope of the implication, not outside.
+For conditions that must hold after a trigger event, ensure the trigger is followed by a globally quantified condition if the effect must persist indefinitely.
+For conditional statements that involve a persistent effect, ensure that the "globally" operator is applied to the entire implication, not just the consequent.
+For statements involving "at some point" or "sooner or later," ensure that the "eventually" operator (F) is applied to the entire condition, not just a part of it.
+For sequences of events described with "first" and "then," ensure that the "first" event is represented with a "globally until" operator leading up to the "then" event.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced at all times.
+For sequences of events where one event must occur before another, use the "until" operator to correctly represent the temporal relationship between the events.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to represent the waiting for the second event while the first event holds true, and ensure that the final state includes all required conditions.
+For conditions that must hold whenever other conditions are met, ensure the implication is globally quantified if the requirement is to persist indefinitely.
+For conditions that must hold whenever another condition occurs, use the globally operator to ensure the implication holds continuously.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic reflects the persistent nature of the requirement.
+For conditions that must hold whenever a certain event occurs, ensure that the implication is globally quantified if the condition needs to persist indefinitely after the event.
+For statements that describe a condition occurring after another condition, use the "until" operator to represent the temporal relationship between the conditions.
+For statements that involve a sequence of events where one event must occur and then another must eventually follow, use the "eventually" operator to encapsulate the entire sequence, ensuring that the first event is followed by the eventual occurrence of the second event.
+For statements that describe a sequence of events where one event must occur after another, ensure that the "until" operator is used to correctly represent the temporal relationship between the events.
+For sequences of events where one event leads to another, use the "until" operator to capture the temporal relationship between the events, ensuring that the first event holds until the second event occurs.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition is maintained over all future states.
+For statements that involve a sequence of events where one event must occur before another, ensure that the "eventually" operator for the first event is nested within the "eventually" operator for the second event.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced at all times.
+For statements involving a sequence of events where one event must occur before another, use the "until" operator to correctly represent the temporal relationship between the events.
+For statements indicating that after one of multiple conditions, another condition will eventually occur, use the "until" operator with the disjunction of the initial conditions and the eventual condition, ensuring the global implication structure is maintained.
+When combining conditions with "and then," ensure that the first condition is enclosed in parentheses and followed by the "until" operator before the second condition.
+For conditions that must hold continuously after a certain event, use the globally operator followed by the implication of the event leading to the condition.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire implication or condition.
+For sequences of events described with "then" and "afterwards," ensure that the Until (U) operator is used to capture the temporal order correctly, and place the "eventually" (F) operator within the scope of the Until operator if necessary.
+For conditions that must hold continuously, such as "whenever," ensure the "globally" operator is applied to the entire implication.
+For statements indicating a sequence of events where one event leads to another, ensure that the implication and the eventually operators are nested correctly to reflect the temporal order and dependency between events.
+For conditions that must hold continuously after a certain event, use the globally (G) operator to encapsulate the entire condition, ensuring the persistence of the requirement over all future states.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the "globally" operator precedes the implication leading to the "eventually" operator.
+For statements that describe conditions occurring at a specific moment followed by conditions that must occur afterward, use the "until" operator to connect the initial condition with the subsequent condition, ensuring that the initial condition holds until the subsequent condition becomes true.
+For statements that combine multiple conditions with "and" and "or," ensure that each condition is properly scoped within parentheses to maintain logical precedence and avoid ambiguity.
+For conditional statements involving "if...then eventually," ensure that the condition is followed by the "eventually" operator to indicate that the consequent must occur at some point in the future.
+For conditions that must hold at a specific moment, use the "eventually" operator to indicate that the condition will occur at some point in the future, and ensure that the condition is not globally enforced unless explicitly stated.
+For sequences of events described with "first" and "then," ensure that the "eventually" operator for the first event is followed by the "globally" operator for the second event to maintain the temporal order.
+For sequences of events described with "and then" or "followed by," ensure that the "until" operator is used to capture the temporal order and dependency between conditions.
+For sequences of events where one event must occur after others, use the "until" operator to correctly represent the temporal order and ensure that the conditions leading up to the final event are maintained.
+For compound conditions that must occur before other events, use the "globally" operator to ensure the condition holds until the subsequent event occurs.
+For conditions that must hold continuously after a certain event, use the globally operator (G) to ensure the condition persists indefinitely after the triggering event.
+For conditions that must hold after certain events, ensure the use of the "globally" operator within the scope of the triggering event to maintain the condition's validity over all subsequent states.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring it applies continuously over time.
+For statements indicating a sequence of events followed by a condition, ensure that the sequence is represented with conjunctions and the condition is prefixed with the "eventually" operator within a globally quantified context if the condition must hold after the sequence in all future states.
+For statements that involve a sequence of events, such as "A and then B," ensure that the "next" operator (X) is used to represent the immediate succession of events, and the "eventually" operator (F) is used to indicate that the second event will occur at some point after the first.
+For statements indicating that a condition must hold at a specific future moment, use the "next" operator instead of "eventually."
+For conditions that must hold every time a certain event occurs, use the globally operator followed by the implication of the event leading to the condition.
+For statements involving a sequence of events or conditions, ensure that the "until" operator is used to represent the waiting for a condition to hold while maintaining other conditions until then.
+When translating statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and consider the context of subsequent conditions to maintain logical equivalence.
+For statements that describe a sequence of events where one event must occur after another, ensure that the "eventually" operator for the second event is nested within the first event's condition.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For conditions that must hold true before an event occurs, use the "until" operator to express the requirement that one condition holds continuously until another condition becomes true.
+For statements indicating a sequence of conditions where one leads to another, ensure that the implication and temporal operators are nested correctly to reflect the intended temporal relationship.
+For conditions that must hold before an event occurs, use the "until" operator to express the requirement that one condition holds until another becomes true.
+For statements that require a condition to hold until another condition becomes true, use the "until" operator with the conditions in the correct order, ensuring the first condition is the one that must hold until the second condition occurs.
+For sequences of events described with "first" and "then," ensure that the "eventually" operator for the first event is followed by the "globally" operator for the second event to maintain the temporal order.
+For conditions that must hold until a specific event occurs, use the "until" operator to correctly represent the temporal relationship between the conditions and the event.
+For conditions that must hold whenever other conditions are met, use the globally operator followed by the implication to ensure the condition holds continuously in the future.
+For conditions that must hold true at all times, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic reflects the persistent nature of the requirement.
+For conditional statements involving future events, ensure that the condition is globally maintained until the event occurs, using the "globally" operator followed by the implication with the "eventually" operator.
+For conditional statements that imply a persistent condition leading to a future event, ensure the use of the globally operator (G) to capture the persistent nature of the condition.
+For conditions that must hold continuously after a certain event, use the globally operator G to encapsulate the implication, ensuring the condition persists over all subsequent states.
+For statements that involve a sequence of events, such as "first A, then B," ensure that the "next" operator (X) is used to represent the immediate succession of events, and the "eventually" operator (F) is used to indicate that an event will occur at some point in the future.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the condition is globally quantified before applying the eventually operator to the outcome.
+For statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and consider the context of subsequent conditions that must also hold eventually.
+For conditions that must hold after a certain event occurs, use the "until" operator to specify the sequence and timing of events, ensuring that the condition follows the triggering event.
+For conditions that must occur after a specific event, use the "until" operator to correctly represent the temporal relationship between events.
+For statements indicating a sequence of events where one event triggers another, ensure the use of the "globally" operator followed by the implication of the first event leading to the eventual occurrence of the second event.
+For statements that involve conditions which must never occur, use the "globally" operator combined with negation to express that the condition is always false.
+For statements that involve a sequence of events where one event must occur after another, ensure that the "eventually" operator for the second event is nested within the first event's scope, using the "and" operator to connect them.
+For statements that involve conditions occurring after other conditions, ensure that the "until" operator is used to correctly represent the temporal relationship between the conditions.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to represent the waiting for the second event while the first event holds, and ensure the final event is eventually true.
+For conditional statements involving "never," ensure that the negation is applied within the scope of the "globally" operator to correctly represent the persistent absence of a condition.
+For conditional statements involving future events, ensure that the condition is globally maintained until the future event occurs, using the globally operator before the implication.
+For conditions that must hold true before an event occurs, use the "until" operator to express the requirement that one condition holds until another becomes true.
+For statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and placed within the correct scope to reflect the intended temporal relationship.
+For conditions that must hold continuously for a specific outcome, use the globally (G) operator to encapsulate the entire implication, ensuring the condition persists over all future states.
+For conditions that must hold continuously, such as "as either a AP1 or a AP2," ensure that the globally operator (G) is applied to the entire condition.
+For conditions that must hold at some point in the future, use the "eventually" (F) operator directly on the condition, not on a conditional statement.
+For conditions that must hold continuously until a certain event occurs, use the "until" operator to connect the ongoing condition with the eventual event.
+For sequences of events described with "after" or "and then," use the "until" operator to capture the temporal order and ensure that the conditions leading up to the final state are correctly represented.
+For conditional statements involving future conditions, ensure that the condition leading to the future state is globally maintained until the future condition is met.
+For statements involving sequences of events, ensure that the "until" operator is used to correctly represent the temporal order of conditions.
+When translating statements involving "at some point" followed by a condition and another condition afterwards, ensure that the first "eventually" operator is nested within the second "eventually" operator to capture the temporal sequence.
+For conditions that must hold at some point in the future, use the "F" operator to denote that the condition will eventually be true, and ensure that the scope of the "F" operator is clearly defined within the formula.
+For conditions that must hold continuously, such as "whenever," ensure the "globally" operator is applied to the entire implication.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire implication or condition.
+For conditions that must hold whenever another condition occurs, use the globally operator to ensure the implication holds at all times.
+For negations of conjunctions indicating that something will never occur, use the globally operator with the negation inside the scope of the conjunction.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic accurately reflects the persistent nature of the requirement.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For statements that involve a sequence of events where one event must occur before another, ensure that the first event is enclosed within an "eventually" operator if it is not already globally constrained, and the second event is represented with a subsequent "eventually" operator.
+For conditions that must never hold simultaneously, use the globally operator with a conjunction of negations to express mutual exclusivity over all future states.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the "globally" operator is applied to the condition, followed by the "eventually" operator for the outcome.
+For statements indicating a sequence of events where one set of conditions must hold until another event occurs, use the "until" operator with the conditions in the correct order, ensuring that the initial conditions are followed by the eventual condition.
+For sequences of events described with "first," "then," or "and then," ensure that each event is represented with its own temporal operator, and use conjunctions to link them appropriately.
+For statements indicating a condition must hold at a specific future moment, use the "next" operator (X) instead of "eventually" (F).
+For conditions that must hold at a specific moment, ensure that the "next" operator is used to specify the immediate future state.
+For statements indicating a sequence of events where one set of conditions must hold until another set occurs, use the "until" operator (U) with the initial conditions followed by the final conditions, ensuring that the temporal order is preserved.
+For sequences of events described with "first," "then," and "at some point," ensure that each event is represented with the appropriate temporal operators in the order they are mentioned, using conjunctions to combine them.
+For statements that involve sequences of events, such as "at some point in time A and B afterwards," ensure that the "eventually" operator is followed by a conjunction with the "next" operator to correctly represent the sequence of events.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is checked continuously.
+For statements that combine multiple conditions with "and" or "or," ensure that each condition is properly enclosed in parentheses to maintain the correct logical structure.
+For conditions that must hold continuously for a future event to occur, use the globally (G) operator to encapsulate the entire implication, ensuring the condition persists until the event happens.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the "globally" operator precedes the condition and the "eventually" operator precedes the outcome.
+For conditions that must hold continuously for another condition to eventually occur, use the globally operator (G) to encapsulate the initial condition followed by the implication leading to the eventually (F) operator for the subsequent condition.
+For conditional statements involving future events, ensure that the condition is globally maintained until the event occurs, using the "globally" operator followed by the implication.
+When translating statements involving "sooner or later" followed by a sequence of conditions, ensure that the "eventually" operator is applied to each condition in the sequence and that the sequence is represented using appropriate logical connectives.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition persists over all future states.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to represent the waiting for the second event while the first event holds true, and ensure that the "globally" operator is used to enforce the condition across all relevant states.
+For conditions that must hold continuously until another event occurs, use the "until" operator to accurately capture the temporal relationship.
+For statements indicating a sequence of events where one set of conditions must hold before another, use the "until" operator to represent the waiting for the second set of conditions to become true, ensuring that the first set of conditions holds continuously until then.
+When translating sequences of events with "and then," ensure that the first event is followed by a globally operator before the second event, to maintain the temporal order.
+For conditional statements that imply a persistent requirement, ensure the "globally" operator encapsulates the entire implication to maintain the condition's persistence over time.
+For conditions that must hold after a certain event occurs, use the "until" operator to specify the sequence and timing of events, ensuring that the condition follows the triggering event.
+For conditions that must hold every time a certain event occurs, use the globally operator to ensure the condition is met after each occurrence of the event.
+For conditions that must hold continuously after an event, use the globally operator within the scope of the event's occurrence, ensuring the structure G(event -> condition).
+For conditions that must hold after a specific event, ensure the use of the "globally" operator within the scope of the triggering event.
+For conditions that must hold continuously after a specific event, use the globally operator within the scope of the event's occurrence, ensuring the structure G(event -> condition).
+For conditional statements involving "if...then eventually," ensure that the condition is globally quantified and the consequence is prefixed with the "eventually" operator.
+When combining conditions with "and" that are both to occur at some point in the future, ensure that each condition is under its own "eventually" operator and then combined with "and."
+When translating statements involving sequences of events such as "and afterwards," ensure that the "until" operator is used to capture the temporal order correctly.
+For conditions that must hold continuously after a certain event, ensure the "globally" operator is applied to the entire implication, not just the consequent.
+For conditions that must hold whenever other conditions are met, ensure the implication is globally quantified to maintain the condition over all future states.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition persists over all future states.
+For statements that involve a sequence of conditions where one condition must hold after another, ensure that the "next" operator (X) is applied correctly to indicate the immediate next state, and the "globally" (G) or "eventually" (F) operators are used to specify the persistence or eventual occurrence of subsequent conditions.
+For conditions that must hold continuously, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal relationship is correctly represented.
+For conditions that must hold continuously after a certain event, use the globally operator to ensure the condition persists over all subsequent states.
+For conditions that must hold until another condition becomes true, use the "until" operator with the first condition on the left and the second condition on the right.
+For implications involving conditions that must hold globally before another condition eventually occurs, use the global operator (G) to encapsulate the entire implication.
+For statements that involve multiple conditions occurring eventually, ensure that each condition is encapsulated within its own eventually operator, and combine these with appropriate logical operators to reflect the intended sequence or conjunction of events.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic accurately reflects the persistent nature of the requirement.
+For statements that combine multiple conditions with "and" or "or" and involve temporal operators like "finally" or "at some point," ensure that each condition is properly scoped within its own temporal operator and combined using logical conjunctions or disjunctions.
+For compound statements involving multiple temporal conditions, ensure that each condition is encapsulated within its own temporal operator and that logical connectives are used to combine these conditions appropriately.
+For conditions that must hold continuously after a certain event, use the globally operator (G) within the scope of the implication, not outside.
+For conditions that must always hold, use the globally (G) operator to encapsulate the entire condition, ensuring it applies continuously over time.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the condition persists over all future states where the initial condition holds.
+For conditional statements involving future events, ensure that the "globally" operator encapsulates the entire implication if the condition must hold at all times for the future event to occur.
+For implications involving conditions that must hold globally before another condition eventually occurs, use the global (G) operator to encapsulate the entire implication, ensuring the antecedent holds globally and the consequent occurs eventually.
+For sequences of events described with "first," "then," or "eventually," ensure that the temporal order is represented using nested "until" operators, with the earliest event being the first operand and the final event being the last operand within the deepest nesting.
+For statements involving sequences of events such as "at some point A and B afterwards," ensure that the "eventually" operator is applied to the first event and the "next" operator is used to indicate the subsequent event, e.g., F A & F (A & X B).
+For negations of conjunctions indicating that a set of conditions will never simultaneously hold, use the globally operator with the negation inside the parentheses.
+For conditions that must never occur after a certain event, use the "globally" operator within the scope of the event's occurrence to ensure the condition is persistently negated.
+For conditional statements involving "if" followed by "eventually," ensure that the condition is not globally quantified unless explicitly stated in the natural language.
+For statements that describe conditions that must hold simultaneously, ensure that the conjunction operator is used to combine these conditions within the scope of the appropriate temporal operator.
+For conditions that must hold at some point after another condition, use the "eventually" operator with a temporal context, ensuring the initial condition is followed by the eventual condition within the scope of the temporal operator.
+For sequences of events specified with "after," ensure that each event is sequentially nested within the next using the "next" operator, and the entire sequence is encapsulated under the appropriate temporal operator such as "eventually" or "globally."
+For conditions that must hold true before an event occurs, use the "until" operator to express the requirement that one condition holds until another becomes true.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the implication holds continuously over time.
+For conditions that must hold whenever other conditions are met, ensure the implication is globally quantified if the requirement is to persist indefinitely.
+For statements involving "eventually" combined with conditions, ensure that the "eventually" operator is applied to the entire condition, not just part of it.
+Ensure that conjunctions and disjunctions within temporal operators are fully parenthesized to maintain correct logical precedence.
+For statements indicating a sequence of events followed by a condition that must hold in the future, ensure that the sequence is represented with conjunctions and the future condition is prefixed with the "eventually" operator, encapsulated within a "globally" operator if the condition must hold continuously.
+For statements indicating a sequence of events such as "after" or "followed by," ensure that the "next" operator (X) is used to denote immediate succession and the "eventually" operator (F) is used to indicate that an event will occur at some point in the future.
+For conditions that must hold continuously for a specific outcome to eventually occur, use the globally operator (G) to encapsulate the entire implication, ensuring the condition persists until the outcome is met.
+For sequences of events described with "first" and "then," ensure that the temporal order is represented using nested eventually (F) operators, where the first event is enclosed within the second event's formula.
+For statements that involve a sequence of events followed by a condition that must never occur, use the globally operator to express the persistent avoidance of the condition after the sequence of events.
+For sequences of events where one event must occur after another, use the "until" operator to correctly represent the temporal order.
+For sequences of events where one set of conditions must hold until another set of conditions eventually holds, use the "until" operator (U) to connect the initial conditions with the eventual conditions, ensuring that the initial conditions persist until the eventual conditions are met.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the "globally" operator precedes the implication leading to the eventual outcome.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For conditions that must hold continuously until a specific event occurs, use the "until" operator to connect the ongoing condition with the eventual event.
+For statements indicating a sequence of events where one set of conditions leads to another, use the "until" operator to represent the temporal relationship between the two sets of conditions, ensuring that the first set holds until the second set becomes true.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is checked continuously.
+For sequences of events described using "first" and "then," ensure that the "eventually" operator for the first event is followed by the "globally" operator to maintain the sequence until the second event occurs.
+For conditions that must never occur, use the globally operator with negation to express that the condition is always false.
+For implications involving conditions that must hold globally, ensure the global operator G is applied to both the antecedent and the consequent of the implication.
+For conditions that must always hold, ensure the globally (G) operator encapsulates the entire condition, including any implications or conjunctions.
+For conditions that must persist over all future states, apply the globally (G) operator to the entire implication, ensuring that the consequent is also globally quantified if it involves a persistent condition.
+For conditions that must hold continuously after a certain event, use the globally operator (G) to encapsulate the entire implication, ensuring the condition persists over all future states.
+For conditions that must hold continuously, use the globally (G) operator to encapsulate the entire condition, ensuring it applies to all future states.
+For conditions that must hold whenever a certain event occurs, use the implication operator with the globally operator to ensure the condition persists over all future states where the event is true.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring it applies continuously over time.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For statements that describe a sequence of events, such as "after" or "followed by," ensure that the "until" operator is used to capture the temporal relationship between the events.
+For conditional statements that imply a persistent condition leading to a future event, ensure the use of the globally operator (G) to capture the persistent condition and the eventually operator (F) for the future event.
+For conditional statements that imply a persistent requirement, such as "if both AP1 and AP2 then it will happen that AP3," ensure that the global operator (G) is applied to the entire implication to capture the persistent nature of the condition.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition persists over all future states.
+For statements indicating a sequence of events where one event follows another, ensure that the "until" operator is used to represent the temporal order of conditions.
+For sequences of events where one event must occur after another, use the "until" operator to correctly represent the temporal relationship between the events.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic reflects the persistent nature of the requirement.
+For conditions that must occur after another event, use the "until" operator to specify the sequence and timing of events.
+For conditions that must never occur, use the globally operator with negation to express that the condition is false at all times.
+For conditional statements that imply a persistent effect, ensure the global operator is applied to the entire implication, not just the consequent.
+For compound conditions involving both "or" and "and," ensure that parentheses are used to correctly group the conditions according to their logical precedence.
+For conditions that must hold continuously after a certain event, use the globally operator within the scope of the implication, not outside.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the implication is globally quantified to maintain the condition's persistence until the outcome.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the implication holds at all times.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced at all times.
+For conditions that must hold continuously, use the globally (G) operator, and for conditions that must eventually occur, use the eventually (F) operator, ensuring the logical structure of the statement is preserved.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For conditions that must hold whenever a specific event occurs, use the globally operator to ensure the condition persists after the event.
+For statements that involve a condition leading to another condition, ensure that the implication is correctly scoped with the appropriate temporal operators, such as using G for persistent conditions and F for eventual conditions.
+For conditions that must hold continuously, use the globally (G) operator, and for outcomes that must occur at some point, use the eventually (F) operator, ensuring the logical structure accurately reflects the temporal relationship described in the natural language statement.
+For conditions that must always hold, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic reflects the persistent nature of the requirement.
+For conditions that must hold continuously, such as "whenever," ensure the "globally" operator is applied to the entire implication.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For conditions that must hold continuously for another condition to eventually occur, use the globally operator (G) to encapsulate the implication.
+For statements involving a sequence of conditions where one must hold until another eventually holds, use the "until" operator with the correct order of conditions.
+For sequences of events described with "first" and "then," ensure that the "until" operator is used to capture the temporal order, and the "eventually" operator is applied to the final event in the sequence.
+For sequences of events specified in natural language, ensure that the temporal order is accurately represented using the "next" (X) and "until" (U) operators in LTL, and avoid nesting "next" (X) operators unnecessarily.
+For compound statements involving multiple temporal operators, ensure that the logical structure of the statement is preserved, particularly when combining "eventually" and "globally" with conjunctions and disjunctions.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For statements that involve a sequence of events where one event must occur and then another must follow, ensure that the "eventually" operator is nested correctly to reflect the temporal order of the events.
+For conditions that must hold continuously after a certain event, ensure the "globally" operator is applied to the entire implication, not just the consequent.
+For statements that involve a sequence of events where one event must occur before another, use the "until" operator to correctly represent the temporal relationship between the events.
+When translating statements involving "at some point" or "it will happen that," ensure that the "eventually" operator is used and that any subsequent conditions are properly nested within the formula.
+For conditions that must never occur, use the globally (G) operator directly with the negation of the condition, ensuring the scope of the negation is clear and encompasses the entire condition.
+For conditions that must hold continuously until another condition becomes true, use the "until" operator to represent the temporal relationship between the two conditions.
+For compound statements involving multiple "sooner or later" conditions, ensure that each "eventually" operator is nested correctly to reflect the temporal order of events.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For sequences of events described with "first" or "then," ensure that the temporal order is represented using nested "eventually" operators, where each subsequent event is nested within the previous one.
+For sequences of events where one event must occur before another, use the "until" operator to correctly represent the temporal relationship between the events.
+For statements that describe a condition occurring after another condition, ensure that the "until" operator is used correctly to represent the temporal relationship between the two conditions.
+For conditional statements involving future events, ensure that the condition is globally applied if the statement implies a persistent condition leading to a future event.
+For statements involving sequences of events, ensure that the "next" operator is used to denote immediate succession, and the "until" operator is used for conditions that hold until a specific event occurs.
+For sequences of events described with "and afterwards" or "then," ensure that the "eventually" operator for the second event is nested within the first event's "eventually" operator to maintain the correct temporal order.
+For conditions that must hold continuously after a certain event, use the globally operator (G) within the scope of the condition that triggers this requirement.
+For statements involving sequences of events followed by a persistent condition, ensure that the sequence is represented with the "until" operator leading to a "globally" operator, not the other way around.
+For statements involving sequences of events such as "sooner or later" followed by "in the future," ensure that the "eventually" operator is nested correctly to reflect the temporal order of the conditions.
+For conditions that must hold continuously whenever a specific event occurs, use the globally operator (G) to encapsulate the implication.
+For statements that involve conditions occurring at a specific moment followed by another condition, ensure that the "next" operator (X) is used to denote the immediate future state, and the "eventually" operator (F) is used for conditions that must occur at some point in the future.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the implication holds continuously.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For statements that describe a sequence of events with conditions, ensure that each condition is clearly delineated and the temporal operators are applied correctly to reflect the intended sequence and timing of the events.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+When translating statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and consider the temporal relationship with subsequent conditions.
+For statements involving sequences of events with conditions, ensure that the Until (U) operator is used to express the condition that must hold until the event occurs, and the Next (X) operator is used to specify immediate succession.
+For statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and that the context of the statement is considered to determine if additional temporal operators are needed.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For statements involving sequences of events such as "sooner or later" followed by "afterwards," ensure that the "eventually" operator is nested correctly to reflect the temporal order of events.
+For sequences of events described with "first" and "then," ensure that the "until" operator is used to capture the temporal order, and the "eventually" operator is applied to the final event in the sequence.
+For statements involving sequences of events with conditions, ensure that each condition is properly scoped and sequenced using appropriate temporal operators.
+For conditions that must persist after a specific event, use the "globally" operator to ensure the condition holds continuously from that point onward.
+For conditions that must hold continuously after a certain event, use the globally operator (G) to encapsulate the entire condition, ensuring it applies to all future states.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For conditions that must hold continuously after a certain event, use the globally operator (G) to ensure the condition persists indefinitely after the triggering event.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced at all times.
+For sequences of events described with "first" and "then," ensure that the "eventually" operator is applied to each event in the sequence, and use conjunctions to link them in the correct order.
+For statements indicating a sequence of events where one set of conditions must hold until another set of conditions eventually occurs, use the "until" operator (U) with the first set of conditions preceding the second set of conditions.
+For statements that combine conditions with "and" or "or" and involve temporal operators like "in the future" or "at some point," ensure that each condition is properly scoped within its own temporal context, using parentheses to clarify the order of operations.
+For statements that describe a sequence of events where one event must occur after another, use the "eventually" operator for each event and ensure the order is represented using logical conjunctions and implications.
+For statements indicating that after two conditions occur together, a subsequent event will happen, use the until operator with conjunctions to represent the sequence and co-occurrence of conditions, ensuring the structure (A & B) U C reflects the intended temporal relationship.
+For conditions that must hold continuously, use the globally (G) operator, and for conditions that must eventually occur, use the eventually (F) operator, ensuring the logical structure accurately reflects the temporal relationship described in the natural language statement.
+For conditions that must hold whenever other conditions are met, use the globally operator to ensure the implication holds continuously.
+For conditions that must hold true before an event occurs, use the "until" operator to express the requirement that one condition holds continuously until another condition becomes true.
+For conditions that must hold before another event occurs, use the "until" operator to correctly represent the temporal relationship between events.
+For conditions that must hold true every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For statements that involve a sequence of events with specific timing, such as "at a certain moment" followed by "afterwards," ensure that the "next" operator (X) is used to denote the immediate succession of events.
+For conditions that must hold continuously after a certain event, use the globally operator (G) to ensure the condition persists indefinitely after the triggering event.
+For conditions that must hold continuously for a future event to occur, use the globally operator before the implication to ensure the condition persists until the event happens.
+For conditions that must always lead to a future event, use the globally operator followed by the implication of the condition leading to the eventually operator for the future event.
+For conditions that must hold continuously for a transition to occur, use the globally operator to encapsulate the condition leading to the eventually operator.
+For statements indicating that an event will occur after another event, use the "until" operator to represent the sequence of events, ensuring the first event leads to the second.
+For conditions that must hold before an event occurs, ensure the condition is placed within a globally operator that precedes the eventually operator.
+For statements indicating a sequence of events such as "after a condition, another condition will eventually occur," use the "until" operator (U) with the "eventually" operator (F) to correctly capture the temporal relationship.
+For sequences of events described with "first" and "then," ensure that each event is represented with its own "eventually" operator and that the sequence is maintained using logical conjunctions.
+For conditions that must hold every time a specific event occurs, ensure the entire implication is globally quantified to capture the persistent nature of the condition.
+For conditions that must hold every time a certain event occurs, use the globally operator to ensure the condition is met after each occurrence of the event.
+For sequences of events described with "first" and "then," ensure that the first event is represented with the "eventually" operator followed by the second event also under the "eventually" operator, maintaining the temporal order.
+For statements that describe a sequence of events where one event must occur after another, ensure that the second event is nested within the first using the "eventually" operator to maintain the correct temporal order.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the implication holds continuously.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For statements that involve conditions occurring in the future followed by another condition, ensure that the first condition is enclosed within an eventually operator and the sequence is represented using the until operator.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to capture the temporal relationship between the events, ensuring that the first event leads to the second event in the future.
+For conditions that must hold continuously after a certain event, use the globally operator (G) within the scope of the condition that triggers the continuous requirement.
+When combining conditions with "and" that involve "eventually" or "at some point," ensure that each condition is separately enclosed within the "eventually" operator before combining them with logical conjunction.
+For conditions that must hold whenever other conditions are met, ensure the implication is globally quantified if the requirement is to persist indefinitely.
+For conditions that must hold after a specific event, use the "next" operator (X) to denote the immediate next state, and ensure the condition follows the event with the correct temporal sequence.
+For conditions that must hold continuously, use the globally (G) operator instead of the until (U) operator.
+For conditions that must hold every time a specific event occurs, use the globally (G) operator followed by the implication (->) to ensure the condition is met in all future states where the event occurs.
+For statements that involve a sequence of conditions followed by a persistent condition, ensure that the "until" operator is used to represent the sequence leading up to the persistent condition, and the "globally" operator is applied to the persistent condition itself.
+For conditions that must hold true before an event occurs, use the "until" operator to express the requirement that one condition holds continuously until another condition becomes true.
+For statements that combine conditions with "or" and "and," ensure that parentheses are used to correctly group the conditions and maintain logical precedence.
+For sequences of events described with "then" and "afterwards," ensure that the "next" operator (X) is used to denote immediate succession and the "eventually" operator (F) for eventual occurrence, maintaining the correct temporal order.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic reflects the persistent nature of the requirement.
+For conditions that must hold continuously, such as "whenever," ensure the global operator (G) is applied to the entire implication.
+For sequences of events where one event must occur before another, use the "until" operator to correctly represent the temporal order, ensuring that the first event leads to the second event.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to capture the temporal order, ensuring that the first set of conditions leads to the second set of conditions.
+For compound conditions involving multiple temporal operators, ensure that the logical structure of the statement is preserved, using parentheses to group conditions correctly.
+For statements that describe conditions occurring at a specific moment followed by other conditions, ensure that the "next" operator (X) is used for the initial condition and the "until" operator (U) is used to link the sequence of conditions.
+For conditional statements involving future events, ensure that the condition is globally maintained until the event occurs, using the "globally" operator before the condition and the "eventually" operator for the event.
+For sequences of events described with "first," "then," or "and then," ensure that the temporal order is represented using nested eventually (F) operators, reflecting the sequence of occurrences.
+For conditions that must always hold, apply the globally (G) operator to the entire implication, not just the consequent.
+For implications involving conditions that must hold globally before leading to a future event, use the global operator (G) to encapsulate both the condition and the implication leading to the eventual outcome.
+For statements indicating a sequence of events where one event must occur after another, use the "until" operator to express the waiting for the second event while the first event holds continuously.
+For conditions that must hold after certain events, use the "until" operator with a globally quantified condition to ensure the persistence of the requirement.
+For conditions that must hold after a specific event, use the "next" operator to denote immediate succession, and combine with "globally" if the condition must persist indefinitely after the event.
+For conditions that must never hold, use the globally operator with negation, ensuring the scope of the negation covers all relevant atomic propositions.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic accurately reflects the persistent nature of the requirement.
+For statements involving sequences of events such as "and afterwards," ensure that the "next" operator (X) is used to denote the immediate succession of events.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition persists over all future states.
+For conditions that must hold continuously, such as "as both the AP1 and the AP2," ensure that the "globally" operator is applied to the conjunction of these conditions.
+For statements indicating that something will happen after another event, use the "until" operator to capture the temporal relationship between events.
+For conditions that must hold whenever other conditions are met, ensure the implication is globally quantified if the requirement is to persist indefinitely.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the implication holds continuously.
+For statements that imply a sequence of conditions, such as "whenever A then eventually B," ensure that the global operator (G) is applied to both conditions to maintain the temporal relationship.
+For conditions that must hold continuously after a certain event, use the globally operator (G) within the scope of the implication, not outside.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For statements that involve a sequence of events where one event must occur after another, ensure that the "next" operator (X) is used correctly to denote the immediate succession of events, and the "eventually" operator (F) is used to indicate that an event will occur at some point in the future.
+For sequences of events described with "first" and "then," ensure that the "until" operator is used to capture the temporal order, and the "eventually" operator is applied to the final event in the sequence.
+For conditions that must hold continuously after a specific event, use the globally operator within the scope of the event's implication.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition persists over all future states.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire implication or condition.
+For conditions that must hold continuously, use the globally (G) operator to encapsulate the entire implication, ensuring the condition is maintained over all future states.
+For statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and that the temporal context is correctly captured, especially when conditions are specified to occur after other events.
+For statements that describe a sequence of events where one event must occur after another, ensure that the "eventually" operator for the second event is nested within the first event's condition, using the "and then" structure.
+For conditions that must hold true after a specific event, use the "until" operator to specify the sequence and timing of events.
+For sequences of events described with "first" and "then," ensure that the "until" operator is used to capture the temporal order, and the conditions are nested correctly to reflect the sequence of events.
+For conditions that must hold continuously, such as "whenever," ensure the "globally" operator is applied to the entire implication.
+For conditions that must hold whenever other conditions are met, use the globally operator to ensure the implication holds continuously.
+For statements indicating a sequence of events where one set of conditions leads to another, ensure the use of the "until" operator to correctly represent the temporal relationship between the conditions.
+For statements that describe conditions that must hold at a specific moment, ensure that the "until" operator is used correctly to represent the timing relationship between conditions.
+For sequences of events described with "first" and "then," ensure that the "eventually" operator is applied to each event in the sequence, and use conjunction to link these events.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is maintained over all future states.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced at all times.
+For conditions that must hold whenever other conditions are met, use the globally operator to ensure the implication holds continuously.
+For sequences of events where one set of conditions must hold until another set occurs, use the "until" operator with the first set of conditions followed by the second set, ensuring that the first set is enclosed in parentheses if it includes multiple conditions.
+For conditions that must hold after another condition, use the "next" operator to specify immediate succession, and ensure the "globally" operator encompasses the entire conditional relationship.
+For statements that involve a sequence of events with conditions, ensure that each condition is clearly delineated and that the temporal operators are applied to the correct segments of the statement.
+For sequences of events described with "first" and "then," ensure that the "eventually" operator for the first event is followed by the "globally" operator for the subsequent event to maintain the temporal order.
+For conditions that must hold continuously after a specific event, use the globally operator within the scope of the event's occurrence, ensuring the structure G(event -> F(condition)).
+For statements that involve conditions occurring at some point followed by another condition, ensure the use of the "eventually" operator for the first condition and the "eventually" operator within a "globally" scope for the second condition to capture the temporal sequence accurately.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the "globally" operator precedes the condition and the "eventually" operator precedes the outcome.
+For conditions that must hold whenever another condition is true, use the globally operator to ensure the implication holds continuously over time.
+For statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately and consider the context of preceding conditions.
+For conditions that must hold continuously, such as "as long as" or "whenever," use the "globally" operator to ensure the condition persists over time.
+For statements that involve a sequence of events where one event must occur after another, ensure that the "until" operator is used to correctly represent the temporal relationship between the events.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For compound conditions that must occur in sequence, use nested eventually operators to represent the order of events, ensuring that each condition is clearly delineated within its own scope.
+For conditions that must hold continuously after another condition, use the globally operator followed by the implication of the subsequent condition.
+For conditions that must hold after a sequence of events, use the "globally" operator to ensure the condition persists indefinitely after the sequence occurs.
+For statements involving "sooner or later" or "at some point," ensure that the "eventually" operator is used appropriately, and for conditions that must hold until the event occurs, use the "until" operator correctly.
+For conditions that must hold every time a specific event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For conditions that must hold whenever other conditions are met, use the globally operator to ensure the implication holds continuously.
+For conditional statements indicating a future event, ensure the condition is globally maintained until the event occurs, using the global operator followed by the implication of the condition leading to the eventual occurrence of the event.
+For conditions that must hold whenever certain events occur, use the globally operator to ensure the condition persists over all relevant future states.
+For statements that involve a sequence of events with conditions that must hold until a final condition is met, ensure that the "until" operator is used to correctly represent the temporal relationship between the conditions.
+For statements that involve conditions occurring at some point followed by other conditions in the future, ensure that the "eventually" operator is nested correctly to reflect the temporal sequence of events.
+For conditions that must hold continuously for a specific outcome to eventually occur, ensure the "globally" operator precedes the condition and the "eventually" operator is applied to the outcome.
+For statements indicating a sequence of events where one event must occur after another, use the "until" operator to represent the waiting for the second event while the first event holds true, ensuring the formula captures the temporal order correctly.
+For conditions that must hold continuously until another event occurs, use the "until" operator to connect the two events.
+For statements indicating a sequence of events followed by a condition that must hold at some point in the future, use the "until" operator to capture the sequence and the "eventually" operator to express the future condition.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to represent the waiting for the second event while the first event holds true, and ensure the formula reflects the correct temporal order of events.
+For sequences of events described with "after" or "and then," use the "until" operator to capture the temporal order and ensure that the conditions leading up to the final event are maintained throughout the sequence.
+For conditions that must hold every time a certain event occurs, use the globally operator to encapsulate the implication, ensuring the condition is enforced continuously.
+For statements that describe a sequence of events where one event must occur after another, use the "until" operator to represent the waiting for the second event while the first event holds true, and ensure that the "globally" operator is applied to the condition that must hold until the second event occurs.
+For conditions that must hold at some point after another condition, use the "eventually" operator within the scope of the preceding condition, ensuring the temporal relationship is accurately represented.
+For statements indicating a condition must hold after another condition, ensure the use of the "until" operator to correctly represent the temporal relationship.
+For conditions that must hold continuously, use the globally (G) operator to encapsulate the entire condition, ensuring it applies to all future states.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring it applies continuously over time.
+For sequences of events described with "first" and "then," ensure that the "until" operator is used to capture the temporal order between conditions.
+For conditions that must hold continuously, use the globally (G) operator to ensure the condition persists over all future states.
+For sequences of events described with "after," ensure that the "next" operator is applied sequentially to each event leading up to the final condition.
+For conditions that must hold continuously for a transition to occur, use the globally operator to encapsulate the condition leading to the eventual state.
+For conditions that must never hold, use the globally (G) operator to express that the negation of the condition must always be true.
+For sequences of events where one set of conditions must hold before another, use the "until" operator to correctly represent the temporal order and ensure that the initial conditions are met before the subsequent ones.
+For statements that involve conditions leading to eventual outcomes, ensure that the implication operator is used to connect the condition to the eventual outcome, and the "globally" operator is applied to the condition if it must hold continuously.
+For conditions that must always hold true after a specific event, use the globally (G) operator within the scope of the implication to ensure the condition persists indefinitely after the event.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

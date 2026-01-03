@@ -1,0 +1,552 @@
+[
+    {
+        "guideline_id": 0,
+        "from": 3,
+        "text": "For statements involving \"some point\" and \"beforehand,\" ensure that the \"until\" operator (U) enforces the second condition (AP2) to hold strictly before the first (AP1) by explicitly negating AP1 in the right-hand side of U (e.g., (!AP1 U (AP2 & !AP1))), and verify that the implication (->) correctly links the eventual occurrence of AP1 to this precondition.",
+        "train_data": [
+            [
+                [
+                    "If AP1 holds at some point, AP2 has to hold somewhere beforehand.",
+                    "F(AP1) -> (!AP1 U (AP2 & !AP1))",
+                    "(F (AP1 ))->((!AP1 ) U (AP2 & ! AP1 ))",
+                    true
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 1,
+        "from": 5,
+        "text": "For statements involving \"every N timestamps,\" ensure that the LTL formula enforces the exact interval by using nested X (next) operators combined with logical OR (|) to cover all intermediate states where the condition must not hold, and explicitly specify the absence of the condition in all states between occurrences.",
+        "train_data": [
+            [
+                [
+                    "AP1 can only hold every three timestamps",
+                    "G ( AP1 -> ( X !AP1 & X X !AP1 & X X X AP1 ) )",
+                    "G(AP1 -> (X(! AP1 ) | X( X(! AP1)) | X(X (X (! AP1 )))))",
+                    false
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 2,
+        "from": 7,
+        "text": "For statements involving \"at most N times,\" ensure that the negation of a sequence of nested \"eventually\" operators is used, where each nested level corresponds to one occurrence, and the total nesting depth matches N to correctly enforce the limit on occurrences, while properly negating the entire sequence to ensure the condition does not exceed N times.",
+        "train_data": [
+            [
+                [
+                    "not AP1 holds at most two timestamps",
+                    "!(F(!AP1 & X F(!AP1 & X F(!AP1))))",
+                    "! G( ! (AP1 & X(AP1 )))",
+                    false
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 3,
+        "from": 8,
+        "text": "For statements involving \"whenever\" with negated conjunctions, ensure that the negation is applied to the entire conjunction (e.g., \"!(A & B)\") rather than negating individual propositions (e.g., \"!A & !B\"), and use implication (->) to correctly link the negated condition to the eventual outcome.",
+        "train_data": [
+            [
+                [
+                    "Whenever AP1 and AP2 do not hold, AP3 holds eventually.",
+                    "G(!(AP1 & AP2) -> F(AP3))",
+                    "G (! (AP1 & AP2 ) -> F (AP3 ))",
+                    true
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 8,
+        "from": 9,
+        "text": "For statements involving \"eventually A and B,\" ensure that the temporal operator is applied to the conjunction of the propositions (e.g., \"F(A & B)\") when both must hold simultaneously, and to individual propositions (e.g., \"F(A) & F(B)\") when they can hold at different times.",
+        "train_data": [
+            [
+                [
+                    "eventually AP1 and AP2 hold.",
+                    "F ( AP1 & AP2 )",
+                    "F(AP1 & AP2)",
+                    true
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 4,
+        "from": 10,
+        "text": "For statements involving \"once X happened, Y won't happen again,\" ensure that the implication (->) links X to the global absence (G) of Y starting from the next state (X), and use G(X -> X G(!Y)) to enforce that Y is forbidden immediately after any occurrence of X.",
+        "train_data": [
+            [
+                [
+                    "Once AP1 happened, AP2 won't happen again.",
+                    "G(AP1 -> X G(!AP2))",
+                    "G(AP1 -> X (G (!AP2 )))",
+                    true
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 5,
+        "from": 12,
+        "text": "For statements involving \"followed by,\" ensure to distinguish between immediate succession (using X) and eventual occurrence (using F), and verify whether the context requires strict sequencing (X) or allows for intermediate states (F).",
+        "train_data": [
+            [
+                [
+                    "Every AP1 is followed by a AP2.",
+                    "G ( AP1 -> F AP2 )",
+                    "G(AP1 -> X(AP2 ))",
+                    false
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 9,
+        "from": 15,
+        "text": "For statements involving \"only if\" or \"can only happen if,\" ensure that the \"until\" operator (U) is used to correctly represent the temporal dependency where the first condition (AP1) must not occur until the second condition (AP2) has occurred, and properly group the negated condition (!AP1) with parentheses to avoid ambiguity in operator precedence.",
+        "train_data": [
+            [
+                [
+                    "AP1 can only happen if AP2 happend before",
+                    "!AP1 U AP2",
+                    "(!AP1 ) U (AP2 )",
+                    true
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 6,
+        "from": 16,
+        "text": "For statements involving \"both A and B\" with temporal qualifiers like \"eventually,\" ensure that the temporal operator is applied to each atomic proposition individually (e.g., \"F(A) & F(B)\") rather than combining them under a single temporal operator (e.g., \"F(A & B)\").",
+        "train_data": [
+            [
+                [
+                    "Both AP1 and AP2 hold eventually.",
+                    "F(AP1) & F(AP2)",
+                    "F(AP1) & F(AP2)",
+                    true
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    },
+    {
+        "guideline_id": 7,
+        "from": 17,
+        "text": "For statements involving \"next N steps,\" ensure that the \"next\" (X) operator is nested to cover all required future states without skipping any, and use logical OR (|) to combine intermediate states where the condition may hold, while maintaining strict sequencing by enforcing the condition within the specified steps.",
+        "train_data": [
+            [
+                [
+                    "Whenever AP1 holds, AP2 must hold in the next two steps",
+                    "G ( AP1 -> ( X AP2 | X X AP2 ) )",
+                    "G(AP1 -> (AP2 | X(AP2 )))",
+                    false
+                ]
+            ]
+        ],
+        "used_train_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ],
+        "used_valid_id": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+        ]
+    }
+]

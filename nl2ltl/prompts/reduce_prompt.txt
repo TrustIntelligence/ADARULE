@@ -1,0 +1,23 @@
+You will be given a piece of text made up of multiple segments, each enclosed in <start><end> tags.
+Each segment represents a guideline or rule.
+Some segments may appear different in wording but convey very similar meaning  and contain explanations of the same pattern.
+
+The text is: 
+<guidelines_all_text>
+
+
+Your task is to identify and remove all semantically redundant entries, as well as all useless entries.
+Only retain segments that introduce distinct logic, interpretations, or rules.Only retain segments that introduce:
+Distinct logical operations, Unique temporal patterns, Meaningfully different constraints, Substantially different operator combinations.
+Redundancy check:
+If segments are duplicated, only one of them is retained.
+If segments express the same meaning in different wording, keep only one.
+If one segment is a subset or less informative version of another, only keep the more complete one.
+Superficial differences in tone, phrasing, or wording do not count as distinct meaning.
+
+Keep less, delete everything that doesn't work.
+At the end, return only the IDs of the retained segments, separated by commas and enclosed in square brackets.
+For example: [0, 3, 6]
+
+Do not include any other text or formatting.
+DO NOT use markdown, latex or any other formats. 

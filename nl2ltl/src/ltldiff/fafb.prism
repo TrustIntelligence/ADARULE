@@ -1,0 +1,33 @@
+dtmc
+
+// model for formula (F a & F b) || (G F( a & b))
+init STATE=2&((a & b) | (a & !b) | (!a & !b) | (!a & b))  endinit
+
+module example
+
+  STATE:[0..3];
+  a: bool;
+  b: bool;
+
+// commands for state 0
+ [] (STATE=0)&(a=false)&(b=false)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=0)&(a=false)&(b=true)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=0)&(a=true)&(b=false)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=0)&(a=true)&(b=true)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+// commands for state 1
+ [] (STATE=1)&(a=false)&(b=true)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=1)&(a=true)&(b=true)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=1)&(a=false)&(b=false)->1/4:(STATE'=1)&(a'=false)&(b'=true) + 1/4:(STATE'=1)&(a'=true)&(b'=true) + 1/4:(STATE'=1)&(a'=false)&(b'=false) + 1/4:(STATE'=1)&(a'=true)&(b'=false);
+ [] (STATE=1)&(a=true)&(b=false)->1/4:(STATE'=1)&(a'=false)&(b'=true) + 1/4:(STATE'=1)&(a'=true)&(b'=true) + 1/4:(STATE'=1)&(a'=false)&(b'=false) + 1/4:(STATE'=1)&(a'=true)&(b'=false);
+// commands for state 2
+ [] (STATE=2)&(a=true)&(b=true)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=2)&(a=true)&(b=false)->1/4:(STATE'=1)&(a'=false)&(b'=true) + 1/4:(STATE'=1)&(a'=true)&(b'=true) + 1/4:(STATE'=1)&(a'=false)&(b'=false) + 1/4:(STATE'=1)&(a'=true)&(b'=false);
+ [] (STATE=2)&(a=false)&(b=false)->1/4:(STATE'=2)&(a'=true)&(b'=true) + 1/4:(STATE'=2)&(a'=true)&(b'=false) + 1/4:(STATE'=2)&(a'=false)&(b'=false) + 1/4:(STATE'=2)&(a'=false)&(b'=true);
+ [] (STATE=2)&(a=false)&(b=true)->1/4:(STATE'=3)&(a'=true)&(b'=false) + 1/4:(STATE'=3)&(a'=true)&(b'=true) + 1/4:(STATE'=3)&(a'=false)&(b'=false) + 1/4:(STATE'=3)&(a'=false)&(b'=true);
+// commands for state 3
+ [] (STATE=3)&(a=true)&(b=false)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=3)&(a=true)&(b=true)->1/4:(STATE'=0)&(a'=false)&(b'=false) + 1/4:(STATE'=0)&(a'=false)&(b'=true) + 1/4:(STATE'=0)&(a'=true)&(b'=false) + 1/4:(STATE'=0)&(a'=true)&(b'=true);
+ [] (STATE=3)&(a=false)&(b=false)->1/4:(STATE'=3)&(a'=true)&(b'=false) + 1/4:(STATE'=3)&(a'=true)&(b'=true) + 1/4:(STATE'=3)&(a'=false)&(b'=false) + 1/4:(STATE'=3)&(a'=false)&(b'=true);
+ [] (STATE=3)&(a=false)&(b=true)->1/4:(STATE'=3)&(a'=true)&(b'=false) + 1/4:(STATE'=3)&(a'=true)&(b'=true) + 1/4:(STATE'=3)&(a'=false)&(b'=false) + 1/4:(STATE'=3)&(a'=false)&(b'=true);
+endmodule
+

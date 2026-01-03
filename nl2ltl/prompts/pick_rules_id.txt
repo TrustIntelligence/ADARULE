@@ -1,0 +1,8 @@
+Your task is to select some suitable rules from the provided conversion rules that can apply to the conversion of the sentence " <NL>  "  to an LTL formula.If there are no suitable rules, just return all of the IDs of the rules.
+
+The provided conversion rules are as follows: 
+<rules>
+
+Please return the 16 most similar rules' IDs.
+Please only respond with the IDs of the selected rules, separated by commas and enclosed in square brackets: [ID1,ID2,...,ID16]. For example: [0, 3, 11]
+DO NOT use markdown, latex or any other formats.

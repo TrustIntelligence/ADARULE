@@ -1,0 +1,17 @@
+dtmc
+
+// model for formula (F G a) || (G a)
+init STATE=0&((!a) | (a))  endinit
+
+module example
+
+  STATE:[0..1];
+  a: bool;
+
+// commands for state 0
+ [] (STATE=0)&(a=false)->1/2:(STATE'=0)&(a'=false) + 1/2:(STATE'=0)&(a'=true);
+ [] (STATE=0)&(a=true)->1/2:(STATE'=0)&(a'=false) + 1/4:(STATE'=0)&(a'=true) + 1/4:(STATE'=1)&(a'=true);
+// commands for state 1
+ [] (STATE=1)&(a=true)->1/1:(STATE'=1)&(a'=true);
+endmodule
+

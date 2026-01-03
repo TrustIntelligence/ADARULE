@@ -1,0 +1,3 @@
+The following is the syntax of commands in PRISM language:
+[action] guard -> prob_1: update_1 + ... + prob_n: update_n;
+When a variable does not occur in updates, it means that its value does not change. 

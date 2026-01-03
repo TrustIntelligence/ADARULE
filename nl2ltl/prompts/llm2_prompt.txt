@@ -1,0 +1,27 @@
+You are a prompt optimization expert, and your goal is to improve an existing prompt so that another large language model (LLM1) can more accurately translate natural language (NL) into linear temporal logic (LTL) formulas.
+
+Your task is: Based on the information below, in particular the failed attempts and error analysis of LLM1, generate a new prompt designed to solve the problems encountered by LLM1 in this and similar cases.
+The new Prompt should: use concise language, avoid ambiguity, address the specific problems exposed by LLM1 in the failure case, help LLM1 understand the mapping between NL and LTL, the parts of the original Prompt that help LLM1 to perform the conversion correctly should be retained, and it is desirable for the improved Prompt to not only address the current problem, but also to improve LLM1's performance in similar situations. Make sure you have a good understanding of LLM1's original prompt, conversion rules, and failure cases. Your goal is to help LLM1 learn, not to tell it the answer directly.
+
+The raw Prompt is:   
+<ori_prompt> .
+
+Among the <data_len> data, the conversion accuracy is <data_acc>.
+
+LLM1 produces result messages in the format [NL, LTL, Truth_LTL, Result, BLEU, Equivalence, Diffprob, aut_LTL, aut_Truth_LTL, word, aut_C], where NL is natural language, LTL is the result of the LLM1 conversion, Truth_ LTL is the true LTL formula, Result is whether the result of LLM1 is exactly the same compared to Truth_LTL, BLEU is the BLEU score, Equivalence is whether the result of LLM1 as judged by the spot tool is equivalent to the true LTL formula, Diffprob is the probability that LTL is not the same as Truth_LTL. aut_LTL is a Büchi automaton for LTL, aut_Truth_LTL is a Büchi automaton for Truth_LTL, word is a proof that aut_LTL is not equivalent to aut_Truth_LTL, and aut_C accepts that every word is a counterexample to the equivalence of aut_LTL and aut_Truth_LTL. If Diffprob, aut_LTL, aut_Truth_LTL, word, aut_C is null, then there is a formatting problem with the output LTL; if Diffprob equals 0, then LTL is considered equivalent to Truth_LTL. 
+Under the original Prompt, several result messages are as follows:
+ <sample_data> .
+
+
+Please output the optimized Prompt text directly. Give it as Plain text, don't include any explanations or descriptions, and don't use Markdown or Latex formatting.
+
+
+The prompt you generate should contain: Task, Rules, Statements, Notes. You are only allowed to change Statements and Notes. You can add, delete, or modify some essential features of NLP2LTL in the Statements, and declare other notes in the Notes.Changing the Rules is strictly forbidden. 
+
+And include the following at the end of the prompt:
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH
+
+

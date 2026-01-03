@@ -1,0 +1,364 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For sequences of events described with "followed by," ensure each event is represented as a sequence of "until" operators, and the entire sequence is encapsulated within a single "eventually" operator to maintain the correct temporal order.
+For sequences of actions specified in natural language, ensure that each step is represented with a clear temporal order using the "until" operator, and avoid unnecessary global constraints that do not reflect the intended sequence.
+For sequences of actions with conditions, ensure each action and its conditions are encapsulated within their own temporal operators, maintaining the order and exclusivity of the actions.
+For statements requiring repeated visits to multiple conditions in any order, use the conjunction of globally eventually operators for each condition.
+For sequences of events that must occur infinitely often, use the globally operator combined with the eventually operator for each event, ensuring each event is encapsulated within its own globally and eventually structure.
+For sequences of events described as occurring "one after the other," use nested eventually operators to ensure the correct temporal order is maintained.
+For sequences of events specified with "and only then," ensure that the first event is represented with a "globally not" operator until the second event occurs, followed by the eventual occurrence of the subsequent event.
+For sequences of conditions that must occur in a specific order, use the until operator to express the requirement that each condition must hold until the next condition in the sequence occurs.
+For statements that imply continuous action or state, such as "do not stop," use the globally operator (G) combined with the eventually operator (F) to ensure the action or state persists indefinitely.
+For sequences of events specified with "then," use nested eventually operators to ensure the correct temporal order is maintained.
+For sequences of events specified in a particular order, use the until operator to ensure each event occurs in the correct sequence before the next, avoiding the use of globally and next operators in a nested manner.
+For sequences of events specified with "then," use the until operator to represent the order of events, ensuring each event is preceded by the negation of all subsequent events in the sequence.
+For statements requiring the visitation of multiple locations, ensure that each location is represented with the "eventually" operator and combined using conjunctions, avoiding the misuse of the "globally" operator.
+For sequences of actions specified in natural language, ensure that each step is represented with a clear temporal order using the "until" operator, and avoid unnecessary global constraints that do not reflect the intended sequence.
+For sequences of events specified in natural language, ensure that each event is represented with a "until" operator that correctly captures the order and dependency between events.
+For sequences of actions described as "and then," use nested eventually operators to represent the order of events, ensuring each action is a precondition for the next.
+For statements requiring repeated visits to multiple conditions, ensure that each condition is encapsulated within its own eventually operator and then combined with the globally operator to reflect the requirement for each condition to occur infinitely often.
+For statements requiring continuous visits to multiple conditions without a specific order, use the globally operator combined with the eventually operator for each condition, ensuring each condition is visited infinitely often.
+For statements that require visiting multiple states in any order, use the conjunction of "eventually" operators for each state, avoiding unnecessary until operators.
+For sequences of events with conditions that must hold until the next event, use the "until" operator with negations to prevent revisiting previous states.
+For sequences of actions with conditions, ensure each action and its conditions are encapsulated within their own temporal operators, maintaining the order and dependencies accurately.
+For sequences of actions with conditions, ensure each step is represented as a sequence of until operators, maintaining the order and conditions specified in the natural language statement.
+For sequences of events specified in a strict order without revisiting, use the until operator to represent each step in the sequence, ensuring that each event is guarded by the negation of all previous events in the sequence.
+For statements requiring the indefinite repetition of conditions, use the globally operator combined with the eventually operator for each condition, ensuring that each condition is visited infinitely often.
+For statements requiring continuous visits to multiple atomic propositions, ensure that each proposition is wrapped with the "eventually" operator and then combined using the "globally" operator to indicate that each must be visited infinitely often.
+For sequences of actions with conditions, ensure that each step is represented as a sequence of until operators, maintaining the order and dependencies of the actions.
+For sequences of events specified with "before," ensure each event is represented using the "until" operator in the correct order, maintaining the logical sequence of conditions.
+For sequences of events described using "then," ensure that each event is represented with the "until" operator in a nested structure, starting from the first event leading up to the last.
+For sequences of actions with conditions, ensure each step is represented as a separate subformula, using the "until" operator to capture the sequence and conditions accurately.
+For sequences of events described as "visit all locations," ensure that each location is eventually visited, represented by a conjunction of F operators for each location, rather than implying a cyclic order with G and F operators.
+For sequences of events where each event must occur only after all previous events have occurred, use a series of until operators to represent the order and dependencies, ensuring that each step waits for the conditions of the previous steps to be met before proceeding.
+For sequences of actions described as "go to A then go to B then go to C," ensure that the LTL formula uses nested eventually operators to represent the order of events, such as F(A & F(B & F(C))).
+For sequences of events with specific order constraints, use the "until" operator to express each step in the sequence, ensuring that the conditions for each step are met in the correct order.
+For sequences of events specified with "only after," ensure that each event is represented with a "until" operator in the correct order, starting from the first event to the last.
+For statements requiring continuous satisfaction of multiple conditions, use the globally operator with conjunctions of eventually operators for each condition, rather than a single globally operator with a conjunction of all conditions.
+For sequences of actions described as "and then," use nested eventually operators to represent the order of events, ensuring each subsequent action is conditioned on the completion of the previous one.
+For sequences of actions with conditions, use the until operator to represent the sequence and conditions, ensuring each step is clearly defined and linked.
+For sequences of actions described as "go to A then go to B then go to C," ensure that the LTL formula uses nested eventually operators to represent the order of events, such as F(A & F(B & F(C))).
+For sequences of actions with conditions, use the until operator to represent the sequence and conditions, ensuring each step is clearly defined and linked.
+For sequences of events specified in a strict order without repetition, use the until operator to express the sequence and the globally operator to prevent repetition of the earlier event after the later event has occurred.
+For sequences of conditions that must be met in a specific order, use nested until operators to represent the sequential dependencies accurately.
+For sequences of actions with conditions, ensure each step is represented as a separate subformula, using conjunctions to link them, and apply the "globally" operator to conditions that must hold until the next action is achieved.
+For sequences of actions specified in natural language, ensure that each step is represented with a clear temporal order using the "until" operator, and avoid unnecessary global constraints that do not reflect the intended sequence.
+For sequences of actions described using "and then," use the "F" operator for each action, ensuring that the first action is within the scope of the second action's "F" operator.
+For sequences of events specified in natural language, ensure that each event is represented with a unique until (U) clause, maintaining the correct order and dependency between events.
+For sequences of events specified with "then," use the "eventually" operator nested within each other to represent the order and eventual occurrence of each event.
+For sequences of events specified in a strict order, use the until (U) operator to ensure each event precedes the next in the sequence, and the globally (G) operator to enforce the order over all future states.
+For statements that involve repeated actions or conditions, use the globally operator combined with the eventually operator to ensure the condition is met repeatedly over time.
+For prohibitions involving multiple conditions, ensure that each condition is individually negated and then combined using logical conjunctions, rather than applying a single negation to the entire set of conditions.
+For sequences of events specified in natural language, ensure that each event is preceded by the negation of all previous events in the sequence, and use the "until" operator to represent the order of events.
+For sequences of actions described as "and then," use nested eventually operators to represent the order of events, ensuring each action is a precondition for the next.
+For statements that require visiting multiple states or conditions, ensure that the "eventually" operator is applied to each individual state or condition, and combine them using logical conjunctions.
+For sequences of events specified in a strict order, use Until (U) operators to ensure each event occurs in the correct sequence, and Finally (F) to ensure the last event eventually occurs.
+For sequences of events described using "then," ensure that each event is encapsulated within its own "eventually" operator, and use conjunctions to link these events in the correct order.
+For statements requiring continuous visits to multiple atomic propositions, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of actions where each action must occur without returning to any previous state, use a series of globally operators to enforce the non-return condition for each step until the final action.
+For conditions that must persist continuously, use the globally (G) operator directly on the conjunction of all relevant atomic propositions, rather than applying it individually and then combining.
+For sequences of actions with conditions, ensure each step is represented as a separate subformula, using the "until" operator to capture the sequence and conditions accurately.
+For sequences of events described as traveling from one state to another, use the "eventually" operator nested within each other to represent the order and inevitability of reaching each subsequent state.
+For statements that require continuous exploration or repeated actions, use the globally (G) operator combined with the eventually (F) operator for each action to ensure the action occurs repeatedly over time.
+For sequences of events where each event must occur after the previous ones, use nested eventually operators to represent the order and dependency of events.
+For sequences of actions with conditions, ensure that the conditions are correctly scoped and that the sequence of events is represented using the appropriate temporal operators, such as "until" (U) for ordered sequences and "globally" (G) for persistent conditions.
+For statements that require cyclic behavior among multiple conditions, use the globally operator combined with the eventually operator for each condition, ensuring that each condition is visited infinitely often.
+For statements that involve continuous actions or conditions, such as "infinitely going to," use the "G(F(...))" pattern to ensure that the condition holds infinitely often.
+For statements that involve continuous actions or conditions, such as "do not stop," ensure that the "globally" operator is used to represent the ongoing nature of the condition.
+For statements requiring continuous visits to multiple atomic propositions without a specified order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For statements requiring multiple conditions to be met infinitely often, ensure each condition is wrapped with the "eventually" operator and then combined using the "globally" operator.
+For sequences of actions described using "then" or "finally," ensure that each action is represented with the "until" operator, and the entire sequence is encapsulated within a single "eventually" operator to maintain the correct temporal order.
+For sequences of actions specified with "after," use the until operator to express the requirement that one condition must hold until another condition becomes true, ensuring the correct temporal order is maintained.
+For sequences of actions that must occur infinitely often, use the globally operator combined with the eventually operator for each action, ensuring that each action is specified to occur infinitely often independently.
+For sequences of conditions that must be met in order, ensure that each condition is guarded by the negation of all preceding conditions and that the final condition includes the eventually operator for the target state.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the "until" operator to maintain the correct temporal order.
+For statements requiring alternating conditions, use the globally operator with conjunctions and implications to ensure each condition leads to the other eventually.
+For sequences of actions with exclusions, ensure each step's exclusion conditions are correctly scoped within their respective until operators, and maintain the correct order of actions using sequential until operators.
+For sequences of events specified with temporal order, use the "until" operator to capture the requirement that one event must occur before another, and ensure that the sequence of "until" operators reflects the correct order of events.
+For sequences of actions where each action must occur without visiting certain states before moving to the next, use the "until" operator to specify the condition for reaching the target state while avoiding intermediate states, and ensure the sequence is correctly chained.
+For sequences of events that must occur without specific order or timing constraints, use the conjunction of individual "eventually" operators for each event rather than nesting them.
+For sequences of actions with conditions, ensure each condition is represented as a separate until clause, and the sequence is maintained using conjunctions.
+For sequences of actions described using "then" or "finally," ensure that each action is represented with the "until" operator in the correct order, and wrap the entire sequence with the "eventually" operator to indicate that the sequence will occur at some point in the future.
+For sequences of events with conditions, ensure that each condition and event is clearly delineated and that temporal operators are applied correctly to reflect the intended sequence and constraints.
+For sequences of actions with conditions, ensure each action and its conditions are encapsulated within their own temporal operators, maintaining the order and exclusivity of the actions.
+For conditions requiring multiple atomic propositions to be satisfied infinitely often, use the globally operator combined with the eventually operator for each proposition, ensuring each is enclosed in parentheses and connected with logical AND.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the "until" operator to maintain the correct temporal order.
+For sequences of events specified with "and only then," ensure that the first event is represented with a "globally not" operator until the second event occurs, followed by the eventual occurrence of the next event.
+For sequences of events described using "then," ensure that each event is represented with the "until" operator in a nested structure, starting from the first event leading up to the last.
+For sequences of actions or states, use the "eventually" operator for each state to indicate that each will occur at some point in the future, rather than using the "until" operator to link them sequentially.
+For sequences of actions or states described in natural language, ensure that the "eventually" operator is used to represent the occurrence of each state in the sequence, rather than implying a strict order with the "next" operator.
+For sequences of events where each event must occur after a set of previous events, use nested eventually operators to represent the order and dependency of events.
+For sequences of events specified with "before" and "then," ensure that each event is represented using the "until" operator in the correct order, maintaining the temporal sequence of conditions.
+For statements that involve continuous actions or conditions, such as "do not stop," ensure that the "globally" operator is used to represent the ongoing nature of the condition.
+For conditions that must occur only once before another event, use the "once" operator followed by the "until" operator to specify the sequence and uniqueness of the events.
+For sequences of events with specific order constraints, use the "until" operator to express each step in the sequence, ensuring that the conditions for each step are met in the correct order.
+For sequences of events specified in natural language, ensure that each event is encapsulated within its own eventually operator, and that these are nested to reflect the order of occurrence.
+For sequences of actions where each action must occur before the next, use a series of until operators to represent the order, ensuring that each step is dependent on the completion of the previous step.
+For sequences of conditions that must occur in a specific order, ensure that each condition is represented with a unique until (U) operator, and that the order of conditions in the LTL formula matches the order specified in the natural language statement.
+For sequences of events specified in a strict order with no revisits, use the "until" operator to express each step leading to the next, ensuring that the condition for the next event is met only after the previous one has occurred, and include a final "eventually" operator to indicate the occurrence of the last event in the sequence.
+For sequences of actions where one action must occur before another, use the "until" operator to correctly represent the temporal order, ensuring that the first action does not occur until the second action has occurred.
+For sequences of events specified with "before," ensure each event is represented as a until (U) condition in the order they are stated, and wrap the entire sequence with a globally (G) operator if the sequence must hold indefinitely.
+For sequences of events specified in a strict order, use the until operator to represent each step in the sequence, ensuring that each event leads to the next and that no event is revisited.
+For sequences of actions with conditions, ensure that each condition is scoped correctly within the sequence using appropriate temporal operators.
+For sequences of events specified in natural language, ensure that each event is represented with its own "eventually" operator, and use logical conjunctions to link these events in the correct order.
+For conditions that must occur before other conditions, use the "until" operator with negation to express that the first condition cannot occur until the second condition has occurred.
+For sequences of actions described as "go to AP1 go to AP2 go to AP3," ensure that each action is represented with the "eventually" operator, and the sequence is expressed using conjunctions, not implications or next operators.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the previous event's scope to maintain the correct temporal order.
+For sequences of actions with specific order and constraints, use nested until operators to represent each step and its conditions, ensuring that each action is guarded by the negation of subsequent actions until the next action occurs.
+For statements requiring continuous visits to multiple atomic propositions without a specified order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of conditions that must be met in order, use nested until operators to represent the sequential nature of the requirements, ensuring that each condition is guarded by the negation of the subsequent conditions until the final condition is reached.
+For sequences of events specified in a strict order, use a chain of until operators to represent the sequence, ensuring each event is preceded by the negation of all previous events in the sequence.
+For sequences of events described as traveling from one state to another, use the "eventually" operator nested within each other to represent the order and inevitability of reaching each subsequent state.
+For statements requiring continuous visits to multiple conditions, use the globally operator combined with eventually operators for each condition, ensuring each condition is visited infinitely often.
+For sequences of events specified with "only after," ensure that each event is represented with a "until" operator in the correct order, starting from the earliest condition to the final event, and wrap the entire sequence with a "globally" operator if necessary.
+For statements that require visiting multiple atomic propositions, ensure that the "eventually" operator is applied to each proposition individually rather than using a single "globally" operator with a disjunction.
+For sequences of actions with conditions, ensure that each condition is properly scoped and that temporal operators are applied to the correct segments of the sequence.
+For sequences of events specified with "only then" or "only after," ensure that each event is represented as a condition that must hold until the next event occurs, using the "until" operator in the correct order.
+For conditions that must be met before another, use the "until" operator to specify the order and ensure that the condition being waited for is not violated until the target condition is met.
+For sequences of conditions that must occur in a specific order, use the until operator to express the requirement that each condition must hold until the next condition in the sequence occurs.
+For sequences of events described in natural language, ensure that the "eventually" operator is nested to reflect the order and inevitability of each subsequent event.
+For sequences of actions described as "keep going to," use the globally operator with the eventually operator for each action to indicate that each action must occur infinitely often.
+For statements requiring the visitation of multiple conditions, ensure each condition is represented with the "eventually" operator and combined using logical conjunctions.
+For conditions that must be met before stopping, use the "until" operator with the negation of the condition preceding it, ensuring all conditions are eventually met.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the "until" operator to maintain the correct temporal order.
+For statements requiring repeated visits to multiple conditions in any order, use the conjunction of globally eventually operators for each condition rather than a disjunction under a single globally operator.
+For sequences of actions with conditions, ensure each action and its conditions are encapsulated within their own temporal operators, and use conjunctions to link these encapsulated expressions.
+For sequences of events specified in natural language, ensure that each event is represented with a "until" operator that correctly captures the temporal order and dependency between events.
+For sequences of events specified in natural language, ensure that the temporal order is represented using a combination of "until" operators and appropriate negations, and avoid using global or next operators incorrectly.
+For sequences of actions with exclusions, ensure each action and its exclusions are encapsulated within their own globally until (G U) constructs, maintaining the order of actions and ensuring no revisits to excluded states.
+For sequences of actions that must occur infinitely often, use the globally operator combined with the eventually operator for each action, ensuring that each action is specified to occur infinitely often independently.
+For statements requiring repeated visits to multiple conditions, use the globally (G) operator combined with the eventually (F) operator for each condition, ensuring each condition is visited infinitely often.
+For conditions that must be met before stopping, use the "until" operator with the negation of the condition preceding it, ensuring all conditions are eventually met.
+For sequences of conditions that must occur in a specific order, use nested until operators to represent the required sequence, ensuring each condition is guarded by the negation of the subsequent condition until the final condition is reached.
+For sequences of actions where each action must occur before the next, use a series of until operators to represent the order, ensuring that each step is dependent on the completion of the previous step.
+For sequences of actions with conditions, ensure each condition is scoped correctly within its respective temporal operator, maintaining the logical flow of the sequence.
+For sequences of events described using "then," ensure that each event is encapsulated within its own "eventually" operator, and use conjunctions to link these events in the correct order.
+For sequences of actions specified in natural language, ensure that each action is represented with the "until" operator in a nested structure, reflecting the order and dependency of the actions.
+For sequences of conditions that must be met in order without revisiting previous conditions, use nested until operators to represent the sequential constraints accurately.
+For sequences of events with conditions that must be met in order without revisiting previous states, use nested until operators to represent each step in the sequence, ensuring that each condition is met before moving to the next.
+For sequences of actions with specific order constraints, use nested until operators to enforce the order and ensure that conditions are met sequentially without premature satisfaction.
+For sequences of events with specific order constraints, use the "until" operator to express each step in the sequence, ensuring that the conditions for each step are met in the correct order.
+For statements involving multiple conditions that must all eventually occur, ensure that each condition is wrapped with the "eventually" operator and then combined using logical conjunction.
+For sequences of events with specific order and exclusions, use nested until operators to represent each step, ensuring that the conditions for avoiding certain states are maintained throughout the sequence.
+For statements that involve a sequence of actions or conditions, ensure that the temporal operators are nested correctly to reflect the order and dependencies of these actions or conditions.
+For sequences of events specified with "and then," use nested eventually operators to ensure the correct temporal order is maintained.
+For sequences of conditions that must be met in order, use nested until operators to represent the sequential dependencies, ensuring each condition is guarded by the negation of the subsequent condition.
+For sequences of actions with conditions, ensure each step is represented as a sequence of until operators, maintaining the order and conditions specified in the natural language statement.
+For sequences of events specified in natural language, use the until (U) operator to ensure that each event occurs in the correct order and that no other events intervene.
+For sequences of events specified with "followed by," use the "eventually" operator nested within each other to represent the order and eventual occurrence of each event.
+For statements that require continuous exploration or repeated actions, use the globally (G) operator combined with the eventually (F) operator to ensure the action is performed repeatedly over time.
+For sequences of events described as "visit all locations," ensure that each location is eventually visited, represented by a conjunction of F operators for each location, rather than implying a cyclic order with G and F operators.
+For sequences of events described as occurring "one after another," use nested eventually operators to ensure each event occurs in the correct order.
+For sequences of events with conditions that must hold until a specific event occurs, use the "until" operator to correctly capture the temporal relationship between the conditions and the target event.
+For sequences of events that must occur infinitely often, use the globally (G) operator combined with the eventually (F) operator for each event, ensuring each event is independently specified to recur indefinitely.
+For sequences of events specified in natural language, ensure that each event is represented with a future operator and that the sequence is captured using nested until operators, maintaining the correct order of events.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the previous event's scope to maintain the correct temporal order.
+For statements requiring continuous visits to multiple atomic propositions in any order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of events specified in natural language, use the "until" operator to represent each step in the sequence, ensuring that each event is guaranteed to occur in the specified order.
+For sequences of actions where each action must occur in a specific order without returning to previous states, use the "until" operator to sequentially link each state transition, ensuring that the negation of all subsequent states is maintained until the next specified state is reached.
+For statements requiring repeated visits to multiple conditions in any order, use the conjunction of globally eventually operators for each condition rather than a disjunction under a single globally operator.
+For sequences of events specified in natural language, ensure that each event is represented with a future operator and that the sequence is captured using nested until operators, maintaining the correct order of events.
+For statements requiring continuous visits to multiple atomic propositions in no specific order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For statements involving multiple events that must occur eventually, ensure each event is prefixed with the "eventually" operator and combined using logical conjunctions.
+For statements requiring continuous visits to multiple atomic propositions without a specified order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of conditions that must occur in a specific order, use the until operator to express the requirement that each condition must hold until the next condition in the sequence occurs.
+For statements requiring multiple conditions to be met at least once, use the "eventually" operator for each condition and combine them with logical AND.
+For sequences of actions with conditions, ensure that each condition is scoped correctly within the temporal operators to reflect the intended sequence and constraints.
+For statements requiring multiple conditions to be met infinitely often, ensure each condition is wrapped with the "eventually" operator and all are combined under a single "globally" operator.
+For statements that involve avoiding certain conditions infinitely often, use the globally operator combined with the negation of the condition, and for conditions that must occur finitely, use the eventually operator combined with the negation of the condition.
+For sequences of events with conditions, ensure that each event and its conditions are clearly delineated using appropriate temporal operators, and that the sequence of these events is represented accurately in the LTL formula.
+For sequences of events described as "visit all locations," ensure that each location is eventually visited, represented by a conjunction of F operators for each location, rather than implying a cyclic order with G and F operators.
+For sequences of actions described as continuous or sequential, ensure that each action is represented with its own temporal operator, and use conjunctions to link them appropriately.
+For sequences of events with specific order constraints, use the "until" operator to express each step in the sequence, ensuring that the conditions for each step are met in the correct order.
+For sequences of events where each event must occur only once before the next, use the "until" operator to specify the order and uniqueness of each event occurrence.
+For statements that involve continuous travel or repeated visits to multiple states, ensure that each state is represented with its own "globally eventually" (G(F())) structure, rather than combining them under a single negation or conjunction.
+For sequences of conditions that must be met in order, use nested until operators to represent the sequential fulfillment of each condition, ensuring that each step is dependent on the previous one being satisfied.
+For sequences of events with specific order and exclusions, use nested until operators to represent each step, ensuring that the conditions for avoiding certain states are maintained throughout the sequence.
+For sequences of events specified in a particular order, use the until operator to ensure each event occurs in the correct sequence, and avoid using globally with next operators in a nested manner.
+For statements that require the conjunction of multiple conditions, ensure that each condition is prefixed with the appropriate temporal operator if the condition needs to hold over time, rather than just at the current state.
+For statements requiring continuous visits to multiple conditions, use the globally operator combined with eventually operators for each condition, ensuring each condition is visited infinitely often.
+For statements requiring continuous satisfaction of multiple conditions, use the globally operator with conjunctions of the conditions, ensuring each condition is wrapped in its own eventually operator if the requirement is for each to occur infinitely often.
+For sequences of actions with conditions, ensure that each condition is represented as a globally operator followed by a until operator, and that the sequence of actions is correctly ordered with appropriate negations to prevent revisiting previous states.
+For sequences of events described using "and" to indicate order, use nested eventually operators to capture the sequential nature of the events.
+For statements that involve continuous actions or conditions, such as "do not stop," ensure that the "globally" operator is used to represent the persistent nature of the condition over time.
+For sequences of actions with conditions, ensure each condition is represented using the "until" operator and that the sequence is logically connected without unnecessary global operators.
+For sequences of events specified with "and then," use nested eventually operators to ensure the correct temporal order is maintained.
+For sequences of actions described as "keep going to," use the globally operator with a conjunction of eventually operators for each action in the sequence.
+For sequences of events that must occur without specific order or timing constraints, use the conjunction of individual "eventually" operators for each event rather than nesting them.
+For sequences of events specified with "eventually" followed by "afterward," ensure that each event is represented with a separate "eventually" operator and that the sequence is maintained using appropriate temporal ordering, such as nesting or chaining with "until" operators.
+For sequences of actions with conditions, ensure that each step is represented as a sequence of until operators, maintaining the order and dependencies of the actions.
+For sequences of events specified in a particular order, use the until operator to ensure each event occurs in the correct sequence, and avoid using globally with next operators in a nested manner.
+Ensure that conditions specified to occur before other events are represented using the "until" operator with negation, and that the sequence of events is accurately reflected in the order of operators.
+For sequences of conditions that must be met in a specific order, use nested until operators to represent the sequential dependencies, ensuring each condition is guarded by the negation of the subsequent condition.
+For statements requiring repeated visits to multiple states, ensure that each state's visitation is represented with its own globally eventually (G(F)) structure, rather than using until (U) operators to link them.
+For sequences of events described in natural language, ensure that the "eventually" operator is nested to reflect the order and inevitability of each step.
+For sequences of actions with conditions, ensure each action and its conditions are encapsulated within their own temporal operators, maintaining the order and dependencies as described in the natural language statement.
+For sequences of actions described using "then," ensure that each action is represented with the "until" operator in a nested structure, reflecting the sequential nature of the actions.
+For sequences of actions described as "go to A then go to B then go to C," ensure that the LTL formula uses nested eventually operators to represent the order of events, such as F(A & F(B & F(C))).
+For sequences of events that must occur infinitely often, use the globally operator combined with the eventually operator for each event, ensuring each event is encapsulated within its own globally and eventually structure.
+For sequences of conditions that must be met in order, use nested until operators to represent the sequential nature of the requirements, ensuring each step is dependent on the previous one being satisfied.
+For sequences of events described using "then," ensure that each event is encapsulated within its own "eventually" operator, and use conjunctions to link these events in the correct order.
+For sequences of actions with conditions, ensure that each action and its condition are encapsulated within their own temporal operators, and that the sequence is represented by chaining these encapsulated conditions appropriately.
+For sequences of events with conditions that must hold until a specific event occurs, use the "until" operator to correctly capture the temporal relationship between the conditions and the target event.
+For sequences of conditions that must occur in a specific order, ensure that each condition is represented with a separate until (U) operator, and that the final condition includes the eventually (F) operator to indicate that it must eventually occur.
+For sequences of conditions that must be met in order, use nested until operators to represent the sequential dependencies, ensuring each condition is guarded by the negation of the subsequent condition.
+For statements requiring continuous satisfaction of multiple conditions, use the globally operator with conjunctions to ensure all conditions are met continuously.
+For sequences of events specified with "then," use the "until" operator to represent each step in the sequence, ensuring that each event leads to the next in a continuous chain.
+For statements requiring the visitation of multiple locations, ensure that each location is represented with the "eventually" operator and combined using logical conjunctions, avoiding the misuse of the "globally" operator.
+For statements requiring continuous satisfaction of multiple conditions, use the globally operator with conjunctions to ensure all conditions are met continuously, not just at a single point in time.
+For sequences of events specified in natural language, ensure that each event is encapsulated within its own eventually operator, and that these are nested to reflect the order of occurrence.
+For sequences of events specified in natural language, ensure that each transition between events is represented using the "until" operator, and that the sequence is maintained by chaining these transitions with logical conjunctions, while also ensuring that no event is revisited or skipped by using global constraints that prevent the occurrence of an event until its predecessor has occurred.
+For statements requiring repeated visits to multiple conditions, ensure that each condition is wrapped in its own eventually operator and combined with logical AND operators, then the entire expression is wrapped in a globally operator.
+For sequences of actions described as "go to A then B," use the "until" operator to express the sequence, ensuring that the first action leads to the second, and both actions are eventually true: (A U B).
+For sequences of conditions that must occur in a specific order, use the "until" operator to represent each step in the sequence, ensuring that the condition leading up to the next step is negated until the next step occurs.
+For sequences of actions with conditions, ensure each condition is scoped correctly using nested temporal operators to reflect the intended sequence and constraints.
+For sequences of events specified in natural language, ensure that the temporal order is represented using a chain of "until" operators, with each event being guarded by the negation of all preceding events.
+For statements that require the conjunction of multiple conditions, ensure that each condition is prefixed with the appropriate temporal operator if the condition needs to hold over time, rather than just at the current state.
+For statements that involve avoiding a condition until another condition is met, ensure that the negation is applied to the first condition and the "until" operator is used correctly, maintaining the structure !A U B for "avoid A until B".
+For statements that prohibit the cessation of multiple activities, ensure that each activity is represented with a globally eventually operator, indicating that each must continue to occur at some point in the future.
+For sequences of actions specified in natural language, ensure that each action is represented with the "until" operator in a nested structure, reflecting the sequential nature of the actions.
+For sequences of actions described using "then," use nested eventually operators to represent the order of events, ensuring each action is encapsulated within the scope of the previous one.
+For sequences of events described as occurring "one after another," use nested eventually operators to ensure each event occurs in the correct order.
+For sequences of actions described using "and then," use the "eventually" operator for each step, ensuring that each action is nested within the next to maintain the correct temporal order.
+For statements that require both conditions to be met at the same time, ensure that the conjunction operator is used within the scope of the appropriate temporal operator.
+For statements that require visiting multiple atomic propositions, ensure that the "eventually" operator is applied to each proposition individually rather than using a single "globally" operator with a disjunction.
+For sequences of actions described as "and then," use nested eventually operators to represent the order of events, ensuring each subsequent action is conditioned on the completion of the previous one.
+For sequences of actions described as "go to A then go to B then go to C," ensure that the LTL formula uses nested eventually operators to represent the order of events, such as F(A & F(B & F(C))).
+For sequences of actions described as "and then," use nested eventually operators to represent the order of events, ensuring each action is a precondition for the next.
+For statements requiring the continuous visitation of multiple conditions in any order, use the conjunction of globally eventually operators for each condition rather than a disjunction under a single globally operator.
+For statements requiring the repeated visitation of multiple conditions in any order, use the conjunction of globally eventually operators for each condition rather than a disjunction under a single globally operator.
+For sequences of events that must occur infinitely often, use the globally operator combined with the eventually operator for each event, ensuring each event is encapsulated within its own globally and eventually structure.
+For statements requiring continuous visits to multiple atomic propositions, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For statements that prohibit the cessation of multiple activities, ensure that each activity is represented with a globally eventually operator, indicating that each must continue to occur at some point in the future.
+For statements that require visiting multiple atomic propositions, ensure that the "eventually" operator is applied to each proposition individually rather than using a single "globally" operator with a disjunction.
+For sequences of conditions that must occur in a specific order, use nested eventually operators to represent the sequential nature of the conditions.
+For sequences of events described as "reach A then go to B," use the "until" operator to express the sequence, ensuring that reaching A precedes and leads to B, formatted as (A U B).
+For sequences of conditions that must occur in a specific order, use the until operator to express the requirement that each condition must hold until the next condition in the sequence occurs.
+For statements requiring alternating conditions, use the globally operator with conjunctions and implications to ensure each condition leads to the other eventually.
+For sequences of events specified with "before" and "then," ensure that each event is represented using the "until" operator in the correct order, maintaining the temporal sequence of conditions.
+For sequences of actions with conditions, ensure each step is represented as a sequence of until operators, maintaining the order and conditions specified in the natural language statement.
+For statements requiring continuous visits to multiple atomic propositions without a specified order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of actions with conditions, ensure each condition is represented as a separate globally operator statement, and use the until operator to express the sequence of events leading up to the final action.
+For sequences of events specified with "before" and "then," ensure that each event is represented using the "until" operator in the correct order, maintaining the temporal sequence of conditions.
+For sequences of events specified in a strict order, use the until operator to represent each step in the sequence, ensuring that each event occurs only once and in the correct order.
+For sequences of events specified in a strict order, use Until (U) operators to ensure each event occurs in the correct sequence, and Finally (F) to ensure the last event eventually occurs.
+For statements that require visiting multiple atomic propositions, ensure that the "eventually" operator is applied to each proposition individually rather than using a single "globally" operator with a disjunction.
+For sequences of events specified with "before," ensure each event is represented as a separate until (U) clause, and the order of propositions in the until clause reflects the sequence described in the natural language statement.
+For conditions that must be met exactly once before another action, use the "until" operator to specify the sequence and the "globally" operator to ensure the condition is not met again after the first occurrence.
+For sequences of events described as occurring "one after the other," use nested eventually operators to ensure each event occurs in the correct order.
+For statements requiring the visitation of multiple conditions, ensure that the "eventually" operator is applied to each condition individually, and combine these with logical conjunctions to accurately represent the requirement for each condition to occur at least once.
+For sequences of actions described using "and then," use nested eventually operators to ensure each action is reached in the correct order.
+For sequences of conditions that must occur in a specific order, use nested eventually operators to represent the sequential nature of the conditions.
+For statements requiring multiple conditions to be met at different points in time, ensure that each condition is represented with its own temporal operator, and combine them using logical conjunctions.
+For sequences of events that must occur infinitely often, use the globally (G) operator combined with the eventually (F) operator for each event, ensuring that each event is encapsulated within its own G(F(event)) structure.
+For sequences or cycles through multiple atomic propositions, use globally (G) and eventually (F) operators to ensure each proposition occurs infinitely often, rather than using until (U) to link them sequentially.
+For statements requiring the repeated visitation of multiple atomic propositions, use the globally (G) operator combined with the eventually (F) operator for each proposition, ensuring that each is visited infinitely often.
+For sequences of actions specified with "only after," ensure each action is represented with a "until" operator leading up to the next action in the sequence, maintaining the order and dependencies accurately.
+For sequences of events described using "then," ensure that each event is encapsulated within its own "eventually" operator, and use conjunctions to link these events in the correct order.
+For sequences of conditions that must be met in order, use the "until" operator to link each condition to the next, ensuring that the final condition is eventually reached and that no condition is revisited.
+For statements that involve continuous travel or repeated visits to multiple states, ensure that each state is represented with its own "globally eventually" (G(F())) structure, rather than combining them under a single negation or conjunction.
+For sequences of actions with conditions, ensure that each action and its condition are encapsulated within their own globally (G) and until (U) operators, and that the sequence is logically connected using conjunctions (&) without unnecessary repetition of conditions.
+For sequences of events specified in natural language, ensure that each event is represented with the appropriate temporal operators in the order they are to occur, using conjunctions to link conditions that must hold true sequentially.
+For statements requiring the continuous visitation of multiple conditions in any order, use the globally operator combined with the eventually operator for each condition, ensuring each condition is visited infinitely often.
+For sequences of actions described as "keep going to," use the globally operator with the eventually operator for each action to indicate that each action must occur infinitely often.
+For sequences of events described as occurring "one after the other," use nested eventually operators to ensure the correct temporal order is maintained.
+For sequences of actions described as "go to A then go to B then go to C," ensure that the LTL formula uses nested eventually operators to represent the order of events, such as F(A & F(B & F(C))).
+For sequences of events described as occurring "one after another," use nested eventually operators to ensure each event occurs in the correct order.
+For sequences of events described as "make your way to A B C and D," ensure that each event is represented with the "eventually" operator, indicating that each must occur at some point in the future, rather than using the "until" operator which implies a specific order and timing.
+For sequences or cycles through multiple atomic propositions, use globally (G) and eventually (F) operators to ensure each proposition occurs infinitely often, rather than using until (U) to link them sequentially.
+For sequences of events described in natural language, ensure that the "eventually" operator is nested to reflect the order and inevitability of each step.
+For statements that require visiting multiple conditions before stopping, use the "until" operator with the conjunction of all conditions, ensuring the negation of the action to be stopped is placed at the beginning of the formula.
+For statements requiring the fulfillment of multiple conditions in any order, ensure that each condition is represented with the "eventually" operator and combined using logical conjunctions, avoiding the misuse of the "globally" operator.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the previous event's scope to maintain the correct temporal order.
+For sequences of events that must occur, use the eventually operator for each event and combine them with conjunctions, ensuring each event is represented as a separate eventually statement.
+For sequences of events described using "then," ensure that each event is represented with the "until" operator in a nested structure, starting from the first event leading up to the last.
+For sequences of events specified in a strict order with no revisits, use the "until" operator to express each step leading to the next, ensuring that the condition for the next event is met only after the previous one has occurred, and include a final "eventually" operator to indicate the occurrence of the last event in the sequence.
+For sequences of events described using "then," ensure that each event is encapsulated within its own "eventually" operator, and use conjunctions to link these events in the correct order.
+For conditions that must be met exactly once, use the "eventually" operator followed by the condition and ensure that the condition is negated globally after its occurrence.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the "until" operator to maintain the correct temporal order.
+For sequences of events described as occurring "one after the other," use nested eventually operators to ensure the correct temporal order is maintained.
+For sequences of conditions where each step must occur before the next, use the "until" operator in a nested structure, ensuring that the absence of the subsequent condition is maintained until the preceding condition occurs.
+For sequences of events where each event must occur after the previous ones, use nested eventually operators to represent the order and dependency of events.
+For statements requiring continuous visits to multiple atomic propositions, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of events specified in natural language, ensure that each event is represented with a unique until (U) operator chain that captures the order and non-revisitation constraints.
+For sequences of events described as "followed by," use nested eventually operators to represent the order of occurrences, ensuring each event is preceded by all previous events in the sequence.
+For sequences of events that must occur without specific order or timing constraints, use the conjunction of individual "eventually" operators for each event rather than nesting them.
+For sequences of events where each event must occur only once and in a specific order, use the "until" operator to express the waiting for one event before another, and ensure that the "globally" operator is used to enforce the uniqueness of each event occurrence.
+For statements requiring the fulfillment of multiple conditions in any order, use the conjunction of globally eventually operators for each condition rather than a disjunction under a single globally operator.
+For sequences of events with conditions, ensure that each condition is correctly scoped and that temporal operators are applied in the correct order to reflect the sequence and constraints specified in the natural language statement.
+For sequences of actions where each action must occur without visiting certain states before moving to the next, use the "until" operator to specify the condition for reaching the target state while avoiding intermediate states, and ensure the sequence is correctly chained.
+For sequences of actions described using "and then," ensure each action is represented with a sequence of "until" operators, maintaining the order of actions in the natural language statement.
+For sequences of events specified in natural language, use the "until" operator to represent the order and ensure that each event is visited exactly once by chaining the "until" operators in the correct sequence without self-loops.
+For sequences of events specified in a particular order, use the until operator to ensure each event occurs in the correct sequence before the next, avoiding the use of globally and next operators in a nested manner.
+For sequences of events described using "then," ensure that each event is represented with the "until" operator in a nested structure, starting from the first event and progressing to the last.
+For sequences of events specified in natural language, ensure that each event is encapsulated within its own eventually operator, and combine them using logical conjunctions to maintain the correct temporal order and logical relationship.
+For sequences of events specified with "before" and "then," ensure that each event is represented using the "until" operator in the correct order, maintaining the temporal sequence of conditions.
+For statements that require visiting multiple atomic propositions, ensure that the "eventually" operator is applied to each proposition individually rather than using a single "globally" operator with a disjunction.
+For sequences of events specified in a strict order without revisiting, use the until operator to represent each step in the sequence, ensuring that each event is guarded by the negation of all previous events in the sequence.
+For sequences of events that must occur infinitely often, use the globally (G) operator combined with the eventually (F) operator for each event, ensuring each event is encapsulated within its own G(F(event)) structure.
+For statements that require continuous satisfaction of multiple conditions, use the globally operator with conjunctions of the conditions, ensuring each condition is wrapped in its own eventually operator if the requirement is for each to occur infinitely often.
+For sequences of events specified with "then," use the until (U) operator to represent the order of events, ensuring that each event is guarded by the negation of all preceding events to enforce the sequence and uniqueness of visits.
+For sequences of events specified with "then," use the "eventually" operator nested within each other to represent the order and eventual occurrence of each event.
+For sequences of events specified in natural language, use the "until" operator to represent each step in the sequence, ensuring that each event is reached in the correct order.
+For sequences of events specified with "then," use the "eventually" operator nested within each other to represent the order and eventual occurrence of each event.
+For statements requiring continuous satisfaction of multiple conditions, use the globally operator with conjunctions to ensure all conditions are met continuously, not just at a single point in time.
+For statements requiring repeated visits to multiple conditions in any order, use the globally operator combined with the eventually operator for each condition, ensuring each condition is visited infinitely often.
+For sequences of events specified in natural language, use the "until" operator to represent the order and ensure that each event is visited exactly once by chaining the "until" operators in the correct sequence without self-referencing.
+For sequences of events specified with "followed by," use the "eventually" operator nested within each other to represent the order of occurrences, ensuring that each event is guaranteed to happen after the previous one.
+For statements involving multiple events that must occur eventually, ensure each event is prefixed with the "eventually" operator and combined using logical conjunctions.
+For statements involving "until," ensure that the "until" operator is used with the correct negation of the first condition, and include the eventual occurrence of the second condition.
+For sequences of actions described as "then," use the "until" operator to represent each step in the sequence, ensuring that each action is a precondition for the next.
+For sequences of events specified with "followed by," use the "eventually" operator nested within each other to represent the order of occurrences, ensuring that each event is guaranteed to happen after the previous one.
+For sequences of actions with conditions, ensure that each step is clearly separated and that the conditions for each step are correctly applied using conjunctions and until operators.
+For statements that require multiple conditions to hold forever, ensure each condition is wrapped with the "eventually" operator before applying the "globally" operator to the conjunction of these conditions.
+For statements requiring continuous satisfaction of multiple conditions, use the globally operator with conjunctions of the conditions, ensuring each condition is wrapped in its own eventually operator if the requirement is for each to occur infinitely often.
+For statements requiring continuous visits to multiple atomic propositions in any order, use the globally operator combined with the eventually operator for each proposition, ensuring each is visited infinitely often.
+For sequences of actions where each action must occur before the next, use a series of until operators to represent the order, ensuring that each step is dependent on the completion of the previous step.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the "until" operator to maintain the correct temporal order.
+For statements involving multiple events that must occur at some point, ensure that each event is prefixed with the "eventually" operator and combined using logical conjunctions.
+For statements requiring the visitation of multiple locations or conditions, ensure that each location or condition is represented with the "eventually" operator and combined using logical conjunctions.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the "until" operator, maintaining the order of events as described.
+For sequences of events specified in natural language, ensure that each event is represented with the "eventually" operator nested within the previous event's scope to maintain the correct temporal order.
+For sequences of actions described using "and then," use nested eventually operators to ensure each action is reached in the correct order.
+For sequences of actions with conditions, ensure each step's condition is correctly scoped and sequenced using temporal operators like "until" (U) and "next" (X), maintaining the logical flow of the sequence.
+For statements requiring continuous visits to multiple atomic propositions, ensure that each proposition is wrapped with the "eventually" operator and then combined using the "globally" operator to indicate that each must be visited infinitely often.
+For sequences of actions with conditions, ensure that each condition is scoped correctly within the sequence using appropriate temporal operators.
+For sequences of actions where each action must occur before the next, use a series of until operators to represent the order, ensuring that each step is dependent on the completion of the previous step.
+For sequences of events where each event must occur only after previous conditions are met, use nested until operators to represent the sequential dependencies accurately.
+For sequences of actions with conditions, ensure each step is clearly defined using temporal operators, and conditions are maintained through appropriate use of until (U) and globally (G) operators.
+For conditions that must occur before others, use the "until" operator to specify the sequence and ensure that the condition leading up to the event is correctly represented.
+For sequences of events that must occur infinitely often, use the globally operator combined with the eventually operator for each event, ensuring that each event is specified to occur infinitely often.
+For sequences of actions with specific order constraints, use Until operators to represent the necessary sequence and conjunctions to ensure all conditions are met.
+For sequences of events specified in natural language, ensure that each event is represented with the appropriate until (U) operator, and that the sequence is nested correctly to reflect the order of events.
+For sequences of events specified with "and only then," ensure that the first event is globally negated until the second event occurs, and the second event leads to the final event without revisiting the first event.
+For sequences of events specified with "eventually" followed by "afterward," ensure that each event is represented with a separate "eventually" operator and that the sequence is maintained using appropriate temporal ordering, avoiding nested implications that incorrectly represent the sequence.
+For sequences of events described using "and" to indicate order, use nested eventually operators to capture the sequential nature of the events.
+For statements that require visiting multiple states or conditions, ensure that the "eventually" operator is applied to each individual state or condition, and combine them using logical conjunctions.
+For sequences of events specified in natural language, ensure that each event is represented with a unique until (U) clause, and that the sequence is correctly ordered using nested until clauses to reflect the required order of occurrence.
+For statements that require multiple conditions to hold forever, ensure each condition is wrapped with the "eventually" operator before applying the "globally" operator to the conjunction of these conditions.
+For sequences of events specified with "followed by," use the "eventually" operator nested within "and" operators to ensure each event occurs in the correct order.
+For sequences of events specified in natural language, ensure that each event is represented with a unique until (U) operator chain that captures the order and non-revisitation constraints.
+For statements that involve avoiding certain conditions infinitely often, use the globally operator combined with the negation of the condition, and for conditions that must occur finitely, use the eventually operator combined with the negation of the condition.
+For sequences of events described as "followed by," use nested eventually operators to represent the order of occurrences, ensuring each event is encapsulated within the scope of the previous one.
+For sequences of events specified with "eventually" followed by "afterward," ensure that each event is represented with a separate "eventually" operator and that the sequence is maintained using appropriate temporal ordering, avoiding nested implications that incorrectly represent the sequence.
+For sequences of events specified in natural language, ensure that each event is represented with its own "eventually" operator, and that the sequence is maintained through conjunctions, rather than using nested "until" operators.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

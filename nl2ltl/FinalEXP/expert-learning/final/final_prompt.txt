@@ -1,0 +1,39 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+When translate "never", use  G!;
+When translate "every time", "always", "all the time", use  G;
+When translate "at certain moment", "eventually", "in the futhure" , "sooner or later", use  F;
+When expressing "both A and B" or A and B will happen together at some moment, use A ∧ B;
+When translate  "A or B holds"  or at some moment at least one of  A , B will be true , use A | B;
+When the sentence is a discription of the system state, it means the state is always satisfied, so use G;
+When the sentence is a discription of a and b happens, then finally,c and d will happen, you should considered the situation that the state "a and b" never satisfied , (e.g. G(!(a & b)) );
+When translate "it is going to happen that a after b", use b -> F (a);
+When translate  "Never (a) after (b)",use G((b) -> G(!(a)));
+When translate  "Whenever (a), then (b)", use G((b) -> (a));
+When translate  "A never happens", use G(!A);
+For "After A, B happens"， Weak interpretation (B may happen even if A doesn’t)， use G(A → F(B)),  Strong interpretation (A must happen first, then B), use ¬A ∨ F(A ∧ F(B));
+For sentences like "Whenever A or B, then eventually C or D", use G((A ∨ B) → F(C ∨ D));
+For sentences like "At some point (A), and later (B)", use F(A ∧ F(B));
+For "First A and B, then eventually C or D"	, use ¬(A ∧ B) ∨ F((A ∧ B) ∧ F(C ∨ D));
+For "After A and B, eventually C", use G((A ∧ B) → F(C));
+
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

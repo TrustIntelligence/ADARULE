@@ -1,0 +1,10 @@
+Your task is to rate the similarity of the following sentence: "<nl>"  to the sentences in the provided sentences list on a scale of 1-100. The more similar the two sentences are in terms of temporal relations, the more similar they are.
+
+The provided sentences list are as follows. 
+<nl_list>
+
+
+Your output needs to follow the following requirements: [sentence id, similarity score], [sentence id, similarity score].
+Please output strictly in the order of the ids in the provided sentences list.
+DO NOT give any explanations.
+DO NOT use markdown, latex or any other formats.

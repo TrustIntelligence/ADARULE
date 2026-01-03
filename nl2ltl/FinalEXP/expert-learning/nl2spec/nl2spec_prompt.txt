@@ -1,0 +1,39 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+When translate "m steps", use X;
+When translate "never", use  G!;
+When expressing "until", use U;
+When expressing "both A and B" or A and B will happen together at some moment, use A ∧ B;
+When translate  "A or B holds"  or at some moment at least one of  A , B will be true , use A | B
+"within two steps"  translates to (A | X(A));
+For statements involving joint conditions like "both A and B," ensure that the logical AND operator is applied to the entire temporal scope of each condition;
+For statements involving "eventually", use F;
+When expressing that one condition must persist until another occurs (with possible infinite persistence), combine U and G operators under temporal implication;
+"A can only happen if B has happened before" translates to (¬A) U B;
+"Every occurrence of A is immediately followed by B" translates to G(A → X(B));
+"Once A happens, B never happens again" translates to G(A → X(G(¬B)));
+"If A then B" translates to G(A -> B);
+"A and B both hold"  translates to A & B;
+When expressing "infinitely often" or something keep happening in the future moment, use GF (global future);
+When expressing "eventually" or something will happen in the future moment, use F;
+
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

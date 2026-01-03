@@ -1,0 +1,33 @@
+mdp
+
+// model for formula (F a & F b) || (G F (a & b))
+module example
+
+  STATE:[0..4] init 0;
+  COPY:[0..1] init 0;
+  a: bool;
+  b: bool;
+  init true endinit;
+
+  [stay] STATE=0 & a=false & b=false -> 1/4: (STATE'=0) & (a'=false) & (b'=false) + 1/4: (STATE'=2) & (a'=false) & (b'=true) + 1/4: (STATE'=1) & (a'=true) & (b'=false) + 1/4: (STATE'=4) & (a'=true) & (b'=true);
+  [stay] STATE=0 & a=false & b=true -> 1: (STATE'=2) & (a'=false) ;
+  [stay] STATE=0 & a=true & b=false -> 1: (STATE'=1) & (b'=false) ;
+  [stay] STATE=0 & a=true & b=true -> 1: (STATE'=4); 
+
+  [jump] STATE=0 -> 3/4: (STATE'=3) & ((a'=false) | (b'=false)) + 1/4: (STATE'=3) & (a'=true) & (b'=true);
+  
+
+  [stay] STATE=3 -> 3/4: (STATE'=3) & ((a'=false) | (b'=false)) + 1/4: (STATE'=3) & (a'=true) & (b'=true);
+
+  [stay] STATE=2 & a=false -> 1/2: (STATE'=4) & (a'=true) + 1/2: (STATE'=2) & (a'=false);
+  [stay] STATE=1 & b=false -> 1/2: (STATE'=4) & (b'=true) + 1/2: (STATE'=1) & (b'=false);
+
+  //[stay] STATE=4 & a=true -> 1: (STATE'=4);
+  //[stay] STATE=4 & b=true -> 1: (STATE'=4);
+  //[stay] STATE=4 & a=true & b=true -> 1: (STATE'=4);
+  [stay] STATE=4 -> 1: (STATE'=4);
+
+
+  [jump] STATE=2 & a=false -> 3/4: (STATE'=3) & ((a'=false) | (b'=false)) + 1/4: (STATE'=3) & (a'=true) & (b'=true);
+  [jump] STATE=1 & b=false -> 3/4: (STATE'=3) & ((a'=false) | (b'=false)) + 1/4: (STATE'=3) & (a'=true) & (b'=true);
+endmodule

@@ -1,0 +1,40 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For conditional statements involving "whenever" or "if," ensure that the implication operator (->) is used correctly, and the temporal operators (X, U, etc.) are applied to the appropriate subformulas to match the timing described in the natural language.
+For conditional statements with "if...then," ensure the implication operator (->) is used, and nested temporal operators (X, U, G) are correctly scoped within the implication's consequent without unnecessary parentheses or logical disjunctions that alter the intended meaning.
+For statements involving "whenever" or "if-then" conditions, ensure that the implication operator (->) is used to correctly represent the conditional relationship, and avoid combining it with the "globally" operator unless explicitly required by the context.
+For statements involving "if...then" conditions where a preceding event must occur, ensure that the "until" operator correctly captures the temporal dependency, with the condition before the "until" being negated to enforce the required precedence.
+For statements involving "never from some point on" or "no longer holds eventually," use the combination of "eventually" followed by "globally not" (F G !) to correctly represent the cessation of a condition indefinitely.
+For statements involving temporal patterns like "every N timestamps" or "periodically," ensure the correct use of nested X (next) operators to accurately represent the specified interval, and verify that the pattern repeats indefinitely with the globally (G) operator if needed.
+For temporal statements specifying exact delays (e.g., "three steps later"), ensure the correct number of "next" (X) operators are chained to match the specified delay, and wrap the entire implication in a "globally" (G) operator if the condition is persistent.
+For statements involving temporal constraints like "at most two timestamps," ensure the correct use of nested next (X) and until (U) operators to accurately capture the bounded time window, and avoid overgeneralizing with global (G) or negation (!) operators unless explicitly required by the context.
+For conditional statements like "whenever X does not hold, Y holds eventually," ensure the implication operator (->) is used to connect the negation of the condition (X) to the eventual outcome (F Y), and wrap the condition in parentheses to avoid ambiguity.
+For statements involving "eventually" followed by a conjunction of conditions, ensure the "eventually" operator encompasses the entire conjunction (e.g., "F(AP1 & AP2)" for "eventually AP1 and AP2 hold").
+For statements involving "once X happened, Y won't happen again," ensure the LTL formula captures that after X occurs, Y is permanently forbidden (using G(!Y)) from the next state onward (X -> X(G(!Y))).
+For statements expressing "never" or "it is never the case that," use the globally operator (G) combined with negation (!) to ensure the condition does not hold at any point in time.
+For statements involving "followed by" or "preceded by," ensure that the temporal operator "X" (next) is used to represent the immediate succession of events, and consider the context to determine if additional operators like "F" (eventually) or "U" (until) are needed for non-immediate sequences.
+For conditional statements like "whenever X holds, Y holds as well," use the implication operator (->) inside a globally operator (G) to ensure the condition applies at all times.
+For statements involving "whenever" or "when," ensure that the implication operator (->) is used to represent the conditional relationship, and correctly nest temporal operators (e.g., X, F) to reflect the timing constraints specified in the natural language.
+For statements involving "only if" or "can only happen if," ensure that the implication (→) is used to represent the conditional dependency, and consider the temporal order of events (e.g., "before" should be translated using the "until" (U) or "since" (S) operators appropriately).
+For statements involving joint conditions like "both A and B," ensure that the logical AND operator is applied to the entire temporal scope of each condition, not just their eventual occurrences.
+For statements specifying a condition must hold within a fixed number of steps (e.g., "next two steps"), ensure the use of consecutive X operators to precisely capture the required temporal sequence, and avoid using disjunction unless explicitly indicating alternative paths.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

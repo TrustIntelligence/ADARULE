@@ -1,0 +1,4 @@
+nl2ltl/wandb
+__pycache__/
+*.py[cod]
+prop.pctl

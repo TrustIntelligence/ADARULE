@@ -1,0 +1,29 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+When a statement describes an event A occurring before an event B, use the Until operator to express this temporal precedence, ensuring A is true at a state where B is false, and B remains false until A occurs.
+When a statement implies a maximum duration for which a property can hold, or a minimum interval between its occurrences, translate it using a disjunction of negated next-state operators, such that 'P can only hold every N timestamps' becomes G(P -> (X!P | X X!P | ... | X^N!P)).
+When a statement negates a condition of an atomic proposition holding 'at most N timestamps', translate it to an LTL formula where the atomic proposition eventually holds for N consecutive timestamps, without negating the atomic proposition itself.
+"When a condition's consequence applies from the state immediately following its occurrence, use the 'Next' operator (X) to shift the temporal scope of the consequence."
+"When a natural language phrase like 'is followed by' or 'after' implies an immediate temporal succession of events, use the 'next' operator (X) for the subsequent event, rather than the 'eventually' operator (F)."
+When a statement uses 'both' to describe conditions that will 'eventually' or 'always' hold, apply the corresponding temporal operator to each condition individually, then combine them with a logical AND.
+When a condition must hold 'in the next N steps', express it as a disjunction of the condition holding at the current state and the N-1 subsequent states.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

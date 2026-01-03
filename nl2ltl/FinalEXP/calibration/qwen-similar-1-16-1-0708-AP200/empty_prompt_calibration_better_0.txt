@@ -1,0 +1,151 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+Specifically, we consider APs that are true when an action skill (e.g., ‘pick up’, 'arrive', 'photographing', 'visit', 'go to','take a photo','put down'...) is applied to a landmark APs.
+AP is considered true if an action occurs before AP. 
+For example, NL: "Going to AP1 and pick up AP2", LTL: "G(AP1 & AP2)"，going to AP1 is represented as AP1,and pick up AP2 is represented as AP2.
+
+All the sentence is a description about a robot's moving sequence;
+
+
+Guidelines:
+For statements that involve staying in a state until reaching another, ensure the "until" operator is used without the "globally" operator to represent the transition.
+For statements that involve maintaining a condition while another condition is met, use the "globally" operator combined with "until" to accurately represent the persistence and sequence of conditions.
+For statements involving continuous actions or conditions, ensure that the "globally" operator is applied to the entire condition, not just a part of it.
+For sequences of actions where one action must occur before another, use the "until" operator to correctly represent the temporal order, ensuring that the condition after "until" is met before the next action begins.
+For statements that require a condition to persistently hold while another condition is maintained, use the globally (G) operator followed by the eventually (F) operator for each condition, ensuring both conditions are logically combined with the appropriate conjunction or disjunction.
+For conditions that must be reached and then maintained, use the pattern F G (condition) to ensure both the eventual achievement and continuous satisfaction of the condition.
+For actions that must occur at some point in the future, use the "eventually" operator to represent the occurrence of the action.
+For conditions that must hold continuously after a specific event, use the "G" operator starting from the point the event occurs, ensuring the sequence of events is correctly represented.
+For conditions that must hold continuously after a certain event, use the "G" operator immediately following the event to ensure the condition persists indefinitely.
+For statements that involve repeatedly returning to a condition while performing another action, ensure that the "globally" operator is combined with the "until" operator to correctly capture the repeated nature of the actions.
+For sequences of actions specified in natural language, ensure that each action is represented with the appropriate temporal operators and that the sequence is maintained using the "until" operator correctly, reflecting the intended order and dependencies.
+For statements that involve a sequence of conditions where one must not occur before another, use the "until" operator with negation to express the prohibition of the first condition until the second condition is met, followed by the necessary continuous state using the "globally" operator.
+For statements involving sequences of conditions, ensure that each condition is properly scoped with temporal operators to reflect the intended order and dependencies.
+For conditions that must never occur while another condition holds, use the globally operator with an implication, ensuring the negation is applied to the condition that must never occur.
+For conditions that must hold continuously after a certain event, use the "G" operator to ensure the condition remains true in all subsequent states.
+For conditions that must never occur, use the globally operator (G) directly with the negation of the condition, avoiding unnecessary conjunctions or until operators.
+For statements involving sequences of conditions, ensure that the conjunctions within the Until operator are grouped correctly to reflect the intended logical relationship.
+For statements that involve a sequence of actions or conditions, such as "do not enter AP1 before reaching AP2," ensure that the "until" operator is used to represent the temporal relationship between the two conditions, and the negation is applied correctly to the first condition.
+For statements indicating a sequence of events such as "remain in A until B," use the "until" operator (U) to represent the temporal relationship between the two conditions.
+For statements involving "stay away from" or "avoid," ensure that the negation is applied to the proposition being avoided and combined with the appropriate temporal operator to reflect the duration of avoidance.
+For statements involving sequences of conditions, ensure that the conjunctions within the Until operator are grouped correctly to reflect the intended order of events.
+For statements indicating a condition must hold continuously over time, use the "globally" operator followed by the "eventually" operator to capture the persistent nature of the condition.
+For statements involving "avoid" or "never," ensure that the negation is applied to the conjunction of the conditions being avoided, using the structure G !(A & B) instead of G (!A & !B).
+For statements that require avoiding a condition until reaching another, use the "globally" operator with a conjunction to separately express the avoidance and the eventual reach.
+For conditions that must always hold true, use the globally (G) operator to ensure the condition persists across all future states.
+For statements indicating a sequence where one action must occur before another, use the "until" operator with the first action negated until the second action occurs, ensuring the correct order of events.
+For statements indicating a permanent state after an action, such as "stay in that location permanently," use the "globally" operator to represent the persistent condition following the action.
+For statements that require both persistent and eventual conditions, ensure that each condition is represented with the appropriate temporal operator, using "G" for persistent conditions and "F" for eventual conditions, and combine them with logical operators.
+For conditions that must be avoided until another condition is met, use the "until" operator with the negation of the first condition followed by the conjunction of the second condition and the first condition, ensuring the final state is maintained with a "globally" operator if necessary.
+For conditions that must persistently hold while other events occur periodically, use the globally operator (G) for the persistent condition and nest the eventually (F) and until (U) operators to represent the periodic events.
+For sequences of actions where one action must occur before another, use the "until" operator to correctly represent the temporal order, ensuring that the first action leads to the second action.
+For conditions that must hold until another condition is met, use the "until" operator with the first condition negated if necessary, and ensure all relevant conditions are grouped correctly within parentheses.
+For statements that require a condition to hold at some point in the future, use the "eventually" (F) operator instead of the "globally" (G) operator.
+For statements that require a condition to persist while another condition eventually occurs, use the globally operator followed by the conjunction of the persistent condition and the eventually operator for the eventual condition.
+For conditions that must hold continuously, use the globally (G) operator, and for conditions that must eventually occur, use the eventually (F) operator, ensuring the logical structure matches the temporal sequence described in the natural language statement.
+For statements indicating a sequence of actions or conditions, ensure that the temporal operators reflect the correct order and persistence of these actions or conditions.
+For statements involving conditions that must hold until another condition becomes true, use the "until" operator with the first condition negated if necessary, ensuring the sequence of conditions reflects the intended temporal relationship.
+For statements involving sequences of actions or conditions, ensure that the "until" operator is used to correctly represent the temporal relationship between the conditions, maintaining the order and conjunctions as specified in the natural language statement.
+For statements that require both a persistent condition and a future event, use the globally (G) operator for the persistent condition and the eventually (F) operator for the future event, ensuring they are combined with logical conjunction (&).
+For actions that involve reaching a state and then performing another action, use the "until" operator to represent the sequence, ensuring the final state is reached and the action performed.
+For statements that require both repeated conditions and eventual conditions, ensure that the "globally" operator is combined with the "release" operator to represent the repeated condition, and the "eventually" operator is used for the eventual condition.
+For statements that require continuous actions alongside periodic actions, ensure both the globally and eventually operators are used to accurately represent the persistent and recurring conditions.
+For conditions that must hold until another event occurs, use the "until" operator with the condition preceding the event, ensuring no unnecessary global operators are applied.
+For statements that require maintaining a condition while periodically revisiting another, use the globally operator combined with until and eventually operators to accurately capture both the persistence and periodicity requirements.
+For statements involving sequences of actions or conditions, ensure that the "until" operator is used to represent the persistence of one condition until another condition becomes true, and that both conditions are properly scoped within parentheses.
+Ensure that conditions specified after "until" are correctly represented using the "until" operator and that any additional conditions are properly combined with logical operators.
+For statements that require both conditions to hold continuously and intermittently, use the globally eventually (GF) operator for each condition to ensure both persistence and recurrence.
+For statements that involve performing actions in sequence, such as "go to A and then B," ensure that the "until" operator is used to represent the sequence of events, and the final state is maintained with a "globally" operator if necessary.
+For statements that require both eventual and continuous conditions, combine the "eventually" and "globally" operators correctly, ensuring the "globally" operator applies to the entire condition after the "eventually" operator has been satisfied.
+For statements requiring repeated actions or conditions, use the combination of globally (G) and eventually (F) operators to accurately represent the requirement of recurring events.
+For conditions that must always hold true, use the globally (G) operator to ensure the condition persists across all future states.
+For sequences of events where one event must occur before another, use the "until" operator to correctly represent the temporal order, ensuring that the first event leads to the second event.
+For sequences of actions where one action must occur before another, use the "until" operator to correctly represent the temporal order and ensure that the final state includes all necessary conditions.
+For statements that require performing actions in sequence or under specific conditions, ensure that the temporal operators and logical connectives accurately reflect the order and conditions specified in the natural language statement.
+For sequences of actions, ensure that each action is represented with its own until (U) operator, and that the final state is globally maintained if required.
+For actions that must occur at some point in the future, use the "eventually" operator to represent the occurrence of the action.
+For sequences of actions, ensure that each action is represented with the appropriate temporal operators, and use the "until" operator to denote the progression from one state to the next.
+For statements that involve staying in a state until reaching another state, use the "until" operator with the initial state under the "globally" operator, ensuring the sequence is correct: G(initial_state) U final_state.
+For sequences of actions, ensure that each action is represented with the appropriate temporal operators and that the sequence is logically connected using Until (U) for ordered events and Globally (G) for persistent conditions.
+For conditions that must hold until another condition becomes true, use the "until" operator with the first condition negated if necessary, ensuring the structure is correct for temporal logic.
+For conditions that must hold continuously until another event occurs, use the "until" operator with the first condition negated if necessary, ensuring the second condition is eventually met.
+For sequences of events where one must occur before another and then persist, use the "until" operator followed by the "globally" operator to ensure the second event persists indefinitely after the first.
+For conditions that must hold continuously until another condition occurs, use the "until" operator to connect the two conditions, ensuring the first condition persists until the second condition becomes true.
+For conditions that must persistently hold while other events occur periodically, use the globally operator for the persistent condition and nest the eventually operator within it for the periodic events.
+For sequences of events where one event must occur before another, ensure that the "until" operator correctly captures the temporal order and conditions for both events.
+For conditions that must be met at some point in the future, use the "eventually" operator to ensure the timing aspect is correctly represented.
+For statements that involve staying at a location after reaching another, ensure the "globally" operator is applied to the condition of staying, and the "until" operator is used to specify the condition of reaching the other location.
+For statements involving continuous actions and periodic actions, ensure that the continuous action is represented with the globally operator and the periodic action is represented with the globally eventually operator.
+For conditions that must always hold true, use the globally (G) operator to encapsulate the entire condition, ensuring no part of the condition is left outside the scope of the operator.
+For statements that involve negation with "do not" or "never," ensure that the negation is applied correctly within the globally operator, such as G !AP1 for "do not exit AP1 at any point."
+For statements indicating a continuous action without stopping, ensure the use of the "globally" operator combined with the "until" operator to correctly represent the persistence of the action until a specific condition is met.
+For conditions that must be met and then maintained continuously, use the "globally" operator after the "eventually" operator to ensure the condition persists indefinitely once it is met.
+For sequences of events where one event must occur before another and the latter must persist indefinitely, use the pattern F (A & F (B & G B)) to ensure the correct temporal order and persistence.
+For conditions that must hold continuously while other events occur periodically, use the globally operator combined with a conjunction of the continuous condition and the eventually operator for the periodic event.
+For sequences of actions, ensure that each action is represented with the "until" operator leading up to the next action, and the final action is followed by a "globally" operator if it needs to persist indefinitely.
+For statements that require both reaching a state and maintaining it, use the structure F (G condition) to ensure the condition is eventually met and then continuously held.
+For conditions that must be met and then maintained indefinitely, use the "globally" operator after the "eventually" operator to ensure the condition persists forever after it is first met.
+For conditions that must never occur, use the globally operator with the negation of the condition, ensuring that the negation is applied to the specific condition rather than the entire formula.
+For conditions that must hold continuously after reaching a state, use the "globally" operator within the scope of the "eventually" operator.
+For statements that require both a persistent condition and a future event, use the "globally" operator for the persistent condition and the "until" operator to specify the future event.
+For conditions that must always hold while other events occur, use the globally operator followed by the conjunction of the condition and the eventually operator for the recurring event.
+For statements that involve a sequence of conditions, such as "avoid A until B, and then C," ensure that the "until" operator is used to capture the temporal order and the "and then" part is represented using a conjunction with a future operator.
+For conditions that must hold until reaching a specific state, use the "until" operator with the condition negated if necessary, ensuring the final state is reached and the condition holds throughout the journey.
+For statements indicating a permanent state after reaching a condition, use the "eventually globally" (FG) pattern to ensure the condition is met at some point and then persists indefinitely.
+For conditions that must be met and then maintained indefinitely, use the "globally" operator after the "eventually" operator to ensure the condition persists continuously.
+For statements that require maintaining a condition while progressing towards another, use the "until" operator with the condition being maintained as the first argument and the target condition as the second argument.
+For statements that require maintaining a condition while periodically revisiting another, use the globally operator combined with a nested eventually operator to ensure both conditions are met continuously.
+For statements that require both continuous and repeated actions, ensure that each action is represented with its own temporal operator, combining them with logical conjunctions as needed.
+For statements that require avoiding a condition until reaching another, use the "globally" operator combined with the "until" operator to ensure the avoidance condition holds continuously until the target condition is met.
+For statements involving sequences of events with conditions, ensure that the conditions are grouped correctly using parentheses to maintain logical precedence.
+For statements that combine "go to" with "avoid," ensure that the "eventually" operator is used for the target and the "globally" operator is used for the avoidance condition.
+For conditions that must hold until another condition becomes true, use the "until" operator with the negation of the first condition followed by the second condition, ensuring no premature satisfaction of the final state.
+For actions described as "pick up B from A," translate to LTL using the pattern F (A & B) to indicate that B will eventually be true while A is true.
+For conditions that must hold continuously, such as "never enter," use the "globally" operator with a negation, and for conditions that must eventually hold, use the "eventually" operator separately.
+For statements that involve avoiding an action until a condition is met, use the "until" operator with the negation of the action preceding the condition, ensuring the negation is applied correctly to the action, not the entire clause.
+For sequences of events where one event must occur before another, use the "until" operator to correctly represent the temporal order and ensure that the final state is explicitly defined with its conditions.
+For conditions that must hold until a specific event occurs, use the "until" operator with the condition preceding the event, ensuring no other conditions interfere with the sequence.
+For conditions that must hold continuously after a certain event, use the "G" operator immediately following the event to indicate that the condition must always hold from that point onward.
+For sequences of events where one event must occur before another, use the "until" operator to correctly represent the temporal order and ensure that the second event persists indefinitely after the first.
+For conditions that must never occur, use the globally operator with the negation of the condition, ensuring that the negation is applied directly to the condition being avoided.
+For conditions that must hold continuously once they start, use the "globally" operator after the "eventually" operator to ensure the condition persists indefinitely.
+For conditions that must be avoided until another condition is met, use the "until" operator with the negation of the condition to be avoided, ensuring the final condition includes all necessary conjunctions.
+For statements that involve a sequence of actions with conditions, ensure that the Until (U) operator is used to represent the condition that must hold until a specific event occurs, and the Globally (G) operator is used to ensure that a condition persists after the event.
+For sequences of events described using "eventually" or "then," ensure each event is represented with its own "eventually" operator, and use conjunctions to link conditions that must hold simultaneously.
+For sequences of actions or conditions, ensure that each step is properly sequenced using the "until" operator, and that final conditions are maintained with the "globally" operator.
+For actions that must occur at some point in the future, use the "eventually" operator to represent the occurrence of the action.
+For statements indicating a condition must hold continuously after an event, use the "globally" operator followed by the condition, ensuring the event is represented as a preceding condition.
+For statements involving repeated actions, ensure that the "globally" operator is combined with the "eventually" operator to correctly represent the repetition over time.
+For statements that require both reaching a state and maintaining it indefinitely, use the combination of "eventually" and "globally" operators, such as F G AP1.
+For statements that require revisiting a condition while progressing towards another, use the "globally" operator for the recurring condition and the "until" operator for the progression towards the final condition.
+For conditions that must repeatedly occur, use the combination of globally and eventually operators to ensure the condition is met infinitely often.
+For sequences of actions where one action must occur before another, use the "until" operator to correctly represent the temporal order, ensuring that the first action leads to the second action without prematurely asserting the final state.
+For conditions that must persistently hold while other actions occur, use the globally (G) operator to encapsulate the entire condition, ensuring that the persistence is maintained throughout the specified actions.
+For statements that require maintaining a condition until another condition occurs, use the "until" operator (U) without the "globally" operator.
+For statements that combine conditions with "but" or "while," ensure that each condition is represented by its own temporal operator and that logical conjunctions or disjunctions are used to connect them appropriately.
+For statements that require both periodic and eventual conditions, ensure that the periodic condition is represented with a globally quantified until (G(AP1 U AP2)) and the eventual condition with a simple eventually (F AP2).
+For statements that involve a sequence of conditions leading to a final state, ensure that the "until" operator is used correctly to represent the progression from the initial condition to the final state, without unnecessary global quantifiers.
+For conditions that must hold continuously once they start, use the pattern F G (condition) to ensure the condition is eventually met and then always holds.
+For statements indicating a condition must hold at some point in the future, use the "eventually" (F) operator to represent this requirement.
+For statements involving a sequence of conditions where one must hold until another is met, ensure the "until" operator is used correctly with the first condition preceding the conjunction of the final conditions.
+For sequences of actions, ensure that each action is represented with the appropriate temporal operators and that the sequence is logically connected using conjunctions and implications to maintain the intended order and conditions.
+For statements indicating a continuous action or state, such as "continuously" or "over time," ensure that the "globally" operator is followed by the "eventually" operator to capture the ongoing nature of the condition.
+For sequences of events described using "and then," use the "until" operator to represent the sequence, ensuring that the first event leads to the second event.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

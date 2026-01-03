@@ -1,0 +1,30 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For statements involving "some point" and "beforehand," ensure that the "until" operator (U) correctly captures the temporal relationship where the second condition must hold before the first, and use negation to exclude overlapping occurrences.
+For statements involving temporal intervals or recurring patterns (e.g., "every three timestamps"), ensure the LTL formula accounts for all intermediate states by explicitly specifying the absence of the condition in between occurrences using nested X (next) operators combined with logical operators like & (and) or | (or).
+For statements involving temporal constraints like "at most N times," ensure that the negation of a sequence of nested "eventually" operators is used to correctly capture the limit on occurrences.
+When translating conditions involving "whenever" or "if," ensure that the implication operator (->) is used to correctly represent the logical relationship between the antecedent and consequent, and properly group atomic propositions with parentheses to avoid ambiguity in operator precedence.
+For statements involving temporal conditions like "once X happened, Y won't happen again," ensure that the implication (->) is used to link the occurrence of X to the subsequent global absence (!Y) of Y, and consider the correct placement of temporal operators (G, X) to accurately reflect the timing of the condition.
+For statements involving "followed by," ensure that the temporal relationship is correctly captured by using the appropriate combination of "globally" (G) and "next" (X) or "eventually" (F) operators, depending on whether the following event must occur immediately or at some point in the future.
+For statements involving "both A and B" with temporal qualifiers like "eventually," ensure that the temporal operator is applied to each atomic proposition individually (e.g., "F(A) & F(B)") rather than combining them under a single temporal operator (e.g., "F(A & B)").
+For statements involving temporal constraints like "next two steps" or "within N steps," ensure that the "next" (X) operator is correctly nested and combined with logical operators to accurately represent the specified time frame, and verify that the scope covers all required future states.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

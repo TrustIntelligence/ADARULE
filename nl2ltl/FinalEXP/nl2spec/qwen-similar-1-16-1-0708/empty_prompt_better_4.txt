@@ -1,0 +1,33 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For statements indicating that one condition must hold immediately after another, use the "X" operator to specify the immediate succession, and ensure that the entire temporal relationship is encapsulated within a globally (G) operator if the condition needs to hold continuously over time.
+For conditions that must hold continuously, use the globally (G) operator to encapsulate the entire condition, ensuring that all parts of the condition are maintained over time.
+For statements indicating that one condition must happen only if another condition has happened before, use the structure G(F condition2 -> condition1), ensuring that condition1 can only occur if condition2 has occurred at some point in the past.
+For statements indicating that a condition must hold at specific intervals, use the globally (G) operator combined with a sequence of next (X) operators to specify the exact timing pattern, ensuring that the condition alternates correctly between true and false states according to the interval, and use logical disjunctions to represent the condition holding at the specified intervals.
+For statements indicating that a condition does not hold for a limited number of timestamps, use the globally operator combined with a sequence of next operators to specify the exact number of timestamps, ensuring that the negation of the condition is applied correctly at each step, and use logical conjunctions to represent the condition holding at all steps beyond the specified limit, ensuring that the negation is applied to the correct number of steps and the conjunctions are properly grouped.
+For statements indicating that a condition must hold eventually when two other conditions do not hold simultaneously, ensure that the negation of both conditions is properly enclosed in parentheses and the entire condition is encapsulated within a globally (G) operator, like G ((!condition1 & !condition2) -> F condition3).
+For statements indicating that after one event occurs, another event will never occur, use the structure G(event1 -> X G(!event2)).
+For conditions that must hold from the next state onward, use the "X" operator followed by the appropriate temporal operator to specify the timing of the condition.
+For statements indicating that one condition must happen only if another condition has happened before, use the structure G (F condition2 -> condition1), ensuring that condition1 can only occur if condition2 has occurred at some point in the past, and that the implication is correctly placed within the globally operator.
+For statements indicating that a condition must hold in the next n steps, use the "next" operator (X) iteratively for each step, ensuring that the condition is met at each specified step, and combine these using logical conjunctions if necessary, maintaining the correct order of operations, and ensure that the conjunctions are properly grouped to reflect the sequential nature of the steps, and use the "or" operator to allow for the condition to hold in any of the specified steps if the requirement is less strict.
+For statements indicating that a condition must hold in the next step and continue until another condition holds or persistently, use the structure AP1 -> X((AP2 U AP3) | G(AP2)).
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

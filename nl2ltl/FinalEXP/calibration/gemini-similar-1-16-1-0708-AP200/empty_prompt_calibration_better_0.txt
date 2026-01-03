@@ -1,0 +1,103 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+Specifically, we consider APs that are true when an action skill (e.g., ‘pick up’, 'arrive', 'photographing', 'visit', 'go to','take a photo','put down'...) is applied to a landmark APs.
+AP is considered true if an action occurs before AP. 
+For example, NL: "Going to AP1 and pick up AP2", LTL: "G(AP1 & AP2)"，going to AP1 is represented as AP1,and pick up AP2 is represented as AP2.
+
+All the sentence is a description about a robot's moving sequence;
+
+
+Guidelines:
+For phrases like 'keep doing P' or 'continue to do P' that imply an action or state must occur infinitely often, use the 'G F' operator combination, rather than the 'G' operator alone.
+"When a natural language statement describes a sequence of distinct temporal properties connected by phrases such as 'and then' or 'subsequently', ensure that each property is translated into a separate LTL formula and combined using a top-level conjunction."
+For conditions described as occurring 'persistently', 'consistently', 'repeatedly', or 'infinitely often', use the 'globally eventually' (G F) operator to signify that the condition will occur infinitely often.
+When the natural language indicates that a state or action will occur at some future point, use the 'F' (Eventually) operator.
+When a condition P must eventually hold globally and is contingent on another condition Q being met first, represent this as a conjunction of 'eventually globally P' and 'not P until Q'.
+For natural language statements expressing multiple distinct temporal requirements or subsequent conditions (e.g., linked by 'after which'), translate each requirement into an independently structured LTL clause, often connected by a logical AND, ensuring future operators like 'F' or 'G' are applied at the top level of their respective clauses, rather than embedding them within the scope of preceding temporal operators.
+When a natural language statement describes an event followed by a continuous state, such as 'reaching X and then stay in Y continuously', ensure that the continuous state is allowed to begin at any point after the event has occurred, rather than strictly at the same moment.
+When a phrase like 'as you go to <atomic_proposition>' or 'on the way to <atomic_proposition>' appears, interpret it as an eventual requirement for that atomic proposition (F <atomic_proposition>) and combine it with other conditions using conjunction (&) instead of implication (->) or global scope (G).
+"Decompose natural language statements into independent temporal requirements; for instance, translate 'never X' as 'G !X' and an independent 'as you reach Y' as 'F Y', then conjoin these distinct LTL formulas."
+When a statement describes a sequence of events using phrases like 'and then' or 'subsequently', ensure that the preceding temporal clause forms a complete subformula, which is then conjoined with a new temporal subformula representing the subsequent condition, rather than nesting the subsequent condition within the scope of the preceding temporal operator.
+When natural language describes two or more conditions that are simultaneously true or co-occurring, such as when 'as' or 'while' are used to link them, connect these conditions with the conjunction operator (&) rather than the implication operator (->).
+"If a natural language phrase describes a condition that is a combination of existing atomic propositions, identify those individual propositions and their logical relationships (e.g., conjunction, disjunction) instead of creating a new, single atomic proposition for the combined condition."
+For statements of the form 'Do not A before B', translate this as '!A U B', meaning A must be false until B becomes true.
+When a natural language phrase describes a single state or event that requires multiple atomic propositions to be true, ensure all such propositions are included and combined with the logical AND operator.
+For statements that combine a global persistence requirement (e.g., 'never X', 'always X') with an eventual goal (e.g., 'on your way to Y', 'eventually Y'), use the 'G' operator for the global requirement and the 'F' operator for the eventual goal, conjoining them with '&', rather than employing the 'Until' operator.
+"When natural language implies that a condition P occurs infinitely often or is 'persistently visited', use the LTL pattern 'G F P'."
+For statements describing a state that must be eventually entered and then continuously maintained, such as 'enter and remain in X', use the pattern F (X & G X). If this condition follows a sequential 'and then' clause, ensure it forms a distinct conjunct with the preceding condition.
+When natural language describes multiple conditions or actions as occurring simultaneously or as components of a single complex state, combine them with logical conjunction (`&`) rather than introducing sequential or future temporal operators (`F`, `X`).
+For statements describing a sequence where one event must be reached before another, ensure the LTL formula uses an outer 'eventually' operator for the initial event, and a nested 'eventually' operator for the subsequent event, to accurately capture the temporal order.
+When a statement specifies a condition that must hold continuously until another event (using 'until'), and concurrently describes an event that must occur at some point, ensure the continuous condition forms the left operand of the 'Until' operator, and the concurrent event is expressed as a separate 'Eventually' operator (F) conjunct.
+"For natural language terms such as 'consistently', 'persistently', or 'repeatedly' describing an action or event, map them to the 'globally eventually' (G F) operator."
+For statements indicating a condition will eventually hold permanently or forever, use the 'F G' operator; when multiple independent conditions are connected by conjunctions like 'but', combine their respective LTL formulas with the logical AND operator ('&').
+When a natural language statement describes multiple distinct conditions, such as 'Never P while Q happens', translate each condition independently with its specific temporal scope and operator, then combine them using the appropriate logical connective.
+When an event or state is described by multiple atomic propositions linked by prepositions (e.g., 'of', 'with', 'involving'), ensure these propositions are combined using the logical conjunction operator.
+"When a natural language statement describes reaching a state and then persisting in a subset of the conditions true at that state, ensure the 'globally' operator applies only to the specific atomic proposition(s) that are intended to persist, not to the entire conjunction of conditions met upon arrival."
+For statements describing a command, an objective, or a state to be achieved, use the 'Eventually' (F) operator, as these imply a future occurrence rather than a continuous global truth.
+"For natural language phrases indicating a persistent or regular co-occurrence of multiple atomic propositions, such as 'keep A doing B' or 'regularly C with D', conjoin the involved propositions within a 'Globally Eventually' (G F) operator."
+When a condition is part of a conjunction that defines a specific temporal point or event (e.g., the second operand of an 'until' operator), and the natural language does not explicitly indicate a future occurrence for that condition, translate it as an atomic proposition holding at that point, without applying a future operator.
+When natural language describes a condition that must occur infinitely often or be continuously revisited, apply the 'G F' operator to that specific condition, and combine multiple such independent conditions with a logical conjunction.
+"When a natural language statement uses 'until' with a complex condition, identify the most direct and immediate event that terminates the 'until' and express any additional, related conditions as separate temporal requirements, potentially using an 'eventually' operator."
+"When the natural language describes an action that is represented by an atomic proposition, ensure that this atomic proposition is explicitly included in the LTL formula, especially when the action is performed at a specific location or state."
+When a statement describes a condition that must repeatedly or persistently occur at some point in the future, such as 'keep X-ing' or 'keep returning to Y', translate it using the 'globally eventually' (G F) operator. If multiple such independent conditions are present, represent each with its own 'G F' clause and combine them using the logical AND (&) operator.
+When a natural language phrase describes a state or event involving multiple distinct conditions or entities, decompose it into its fundamental atomic propositions and represent their logical relationships using appropriate Boolean operators.
+When a natural language phrase describes a state or event involving multiple atomic propositions, especially when one proposition modifies or describes another (e.g., 'AP3 of AP2'), ensure all mentioned propositions are combined using the logical AND operator (&) to represent their simultaneous occurrence.
+When a natural language statement combines an eventual requirement (e.g., 'go to', 'capture') with a continuous, global condition (e.g., 'stay in', 'while'), represent the eventual requirement with the 'eventually' operator (F) and the continuous condition with the 'globally' operator (G), then conjoin these distinct temporal expressions.
+"When natural language describes a sequence of distinct events or states that must occur in a specific order, such as 'from X to Y' or 'X and then Y', represent this temporal ordering using nested 'Eventually' (F) operators, ensuring each state is eventually reached in the specified order."
+"For natural language statements implying an event or state will eventually occur, use the 'F' operator. For statements implying a condition must continuously hold true, use the 'G' operator."
+For natural language descriptions of sequential events, such as 'A then B' or 'from A to B', represent the temporal order using nested 'eventually' operators, ensuring that each event eventually leads to the next, rather than using conjunctions for sequential actions.
+When a sequence of events is described, where each event occurs eventually after the previous one, represent this temporal ordering using nested 'eventually' operators. For example, 'eventually A, then eventually B, then eventually C' translates to F (A & F (B & F C)). If the final event must persist, combine it with the 'globally' operator, as in F (A & F (B & G B)) for 'eventually A, then eventually B and remain there'.
+When a statement implies that a certain state or action must be avoided continuously until another specific state is achieved, use the 'Until' operator (U) to express this temporal dependency.
+"For statements combining a global prohibition (e.g., 'never X') with an eventual goal (e.g., 'reach Y'), use `G !X` for the prohibition and `F Y` for the goal, connected by `&`."
+"When a statement describes a sequence of events where a state is reached and then persists indefinitely, ensure the 'globally' operator (G) is applied to the specific state that is entered and persists, and that the entire sequence is captured by appropriately nesting 'eventually' operators (F)."
+For sequential conditions like 'A until B, then C', ensure 'C' is expressed as a temporal property that holds from the state where 'B' becomes true, by nesting it within the second argument of the 'until' operator; for 'reach and stay' conditions within 'C', use the pattern 'P and globally P' (P & G P).
+For natural language statements containing multiple distinct temporal requirements, such as an eventual condition and a global condition, translate each requirement into a separate LTL sub-formula with its specific temporal operator (e.g., 'F' for 'eventually', 'G' for 'always'), and then combine these sub-formulas using logical connectives.
+"For statements describing an action or a dynamic process that is to be maintained 'at all times' or 'kept' continuously, use the 'globally eventually' (G F) operator to represent its infinite recurrence."
+When a natural language statement describes multiple distinct temporal or invariant requirements, translate each requirement into a separate LTL subformula with its specific temporal operators, and then combine these subformulas using appropriate logical connectives.
+For statements indicating that a condition occurs repeatedly or infinitely often, such as 'regularly' or 'again and again', use the 'G F' operator to signify that the condition will eventually be true again and again.
+For statements expressing an absolute prohibition or requirement (e.g., 'refrain from', 'never', 'always') alongside a temporal context (e.g., 'while', 'when'), represent the absolute part as a global constraint and the temporal context as an eventual occurrence, joined by a conjunction.
+For phrases indicating an action or state will occur infinitely often or be repeatedly visited, such as 'keep visiting X', use the 'G F X' operator, and do not interpret them as conditions that must hold continuously for an 'until' operator.
+When a natural language statement describes multiple distinct global properties, such as one condition always holding and another condition always eventually holding, translate each property with its appropriate global operator (G or G F) and combine them with a conjunction, rather than grouping all conditions under a single global operator.
+When a natural language statement uses 'and then' to introduce a condition following a temporal clause, interpret the introduced condition as a separate, top-level conjunct rather than nesting it within the preceding temporal operator's scope.
+For statements indicating a condition must not occur 'while' or 'during' a process leading to an eventual state, if the non-occurrence is absolute, use G for the negation of the condition and F for the eventual state.
+Distinguish between 'A until B' which implies A holds continuously until B, and phrases like 'keep visiting A on your way to B' which imply 'G F A' and 'F B' as separate conjuncts.
+When a natural language phrase implies that an event or condition occurs infinitely often or repeatedly, even if not continuously, use the 'G F' (globally eventually) operator for that event or condition.
+If the natural language describes a condition that must be met infinitely often or an action that is continuously performed, translate it using the 'globally eventually' (G F) operator, reserving the 'globally' (G) operator for conditions that must hold true in every future state.
+Unless the natural language explicitly states 'always', 'globally', 'never', or 'at all times', avoid applying the 'globally' operator to temporal relationships such as 'until' or 'eventually'.
+For statements combining a persistent negative requirement (e.g., 'avoid X') with a future goal (e.g., 'en route to Y'), translate the negative requirement as a global constraint and the goal as an eventual state, joined by a conjunction.
+When a natural language phrase describes a property as being 'of' or 'in' another context, interpret it as a conjunction of the property and the context.
+When a condition states that 'A does not occur before B', translate it using the Until operator as `!A U B`.
+"For statements describing an action or an event, or a state to be achieved, use the 'eventually' operator (F) to denote its future occurrence."
+When a condition A must not occur before a condition B, translate it as '!A U B'.
+"For statements describing an event or state that involves multiple concurrent conditions, ensure all such conditions are represented as a conjunction at the point of occurrence."
+When a natural language statement describes a condition that must hold 'after' or 'subsequently' to an 'until' clause, ensure this subsequent condition is expressed as a separate LTL formula conjoined with the 'until' formula, rather than being embedded within the 'until' operator's second argument.
+"For statements describing a property 'X of Y' followed by a persistence requirement, apply the persistence operator to Y, the primary context, unless X is explicitly required to persist."
+"When a statement has the form 'X as Y', where X is a global property and Y describes an event or state, translate it as 'X AND eventually Y', ensuring that Y is decomposed into its constituent atomic propositions if it describes a relationship between them."
+"When a condition is described as being eventually reached and then continuously maintained, use the 'eventually globally' (F G) operator."
+"For clauses that provide a reason or context using words like 'as' or 'since', translate them as independent, eventually true conditions, rather than continuous requirements within the scope of other temporal operators."
+When a phrase like 'each time' or 'whenever' links a subsequent condition to an event that is subject to a temporal operator (e.g., 'periodically', 'eventually'), ensure the subsequent condition is conjoined with the event inside the scope of that temporal operator.
+"When natural language describes a sequence of events or states, where one event occurs after another (e.g., 'A then B', 'A followed by B', 'A to do B'), ensure the LTL formula uses nested eventualities, such as 'F (A & F B)', to represent the temporal ordering, rather than a simultaneous conjunction 'A & B'."
+When the natural language describes an action, an event, or a command, use the 'eventually' (F) operator to indicate that the corresponding condition will be met at some future state.
+For statements expressing a perpetual absence or avoidance of a condition, such as 'never' or 'avoid indefinitely', ensure the negation operator applies to the atomic proposition itself, within the scope of the 'Globally' operator.
+When a natural language statement contains multiple temporal conditions, identify each condition, translate it into an LTL subformula, and connect these subformulas with the appropriate logical operator.
+Identify and include all distinct atomic propositions from the natural language in the LTL formula, ensuring none are omitted, especially when they appear within compound expressions.
+When a statement implies that an action or condition will be repeated or will occur infinitely often, such as phrases containing 'keep' or 'persistently', use the 'globally eventually' (G F) operator.
+For imperative or action-oriented phrases like 'snap a', 'take a', or 'perform a', which denote a single occurrence in the future, use the 'F' (Finally/Eventually) operator.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

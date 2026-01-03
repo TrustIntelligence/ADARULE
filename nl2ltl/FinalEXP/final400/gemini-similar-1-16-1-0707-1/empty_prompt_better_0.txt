@@ -1,0 +1,248 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+When a statement implies that an event or state (B) must eventually follow every occurrence of another event or state (A), use the global implication pattern G(A -> F B).
+"When a statement describes a sequence of events, such as 'first X, then Y', do not assume that the initial event X is guaranteed to occur unless explicitly stated; the LTL formula should account for the possibility that X never happens."
+For general system properties or rules expressed as 'if A then it is always the case that B', where 'it is always the case that B' translates to G B, the LTL formula should be G(A -> G B).
+When a temporal qualifier such as 'in any case', 'always', or 'at all times' applies to the outcome of a conditional statement, represent this by nesting the 'globally' operator within the consequent.
+When a statement describes a future event that is contingent upon a preceding condition, such as 'A after B' or 'if B then A', prioritize interpreting this as a global implication (G(B -> F A)), even if the natural language includes phrases that might suggest a single eventual occurrence.
+When a sequence of events is described using 'first [event A], and then [event B]', ensure the LTL formula is a disjunction of two parts: the global negation of event A, and the eventual occurrence of event A followed by the eventual occurrence of event B.
+When a natural language statement describes a sequence of events, such as 'first A, then B', and the overall statement does not guarantee that A will eventually occur, interpret it as a conditional relationship: 'If A eventually occurs, then B must eventually occur after A', which translates to G(!A) | F(A & F(B)).
+For phrases like 'never' or 'it is never the case that', ensure to use the 'globally' operator (G) combined with negation to indicate that a condition is always false in all future states.
+For statements where an eventual outcome (F P) is contingent upon a preceding condition (Q) and this dependency is a universal rule, use the structure G(Q -> FP).
+When a statement describes an eventual occurrence of a sequence of events, where the first event is an atomic proposition, ensure the LTL formula captures that the sequence is guaranteed only if the initial atomic proposition eventually occurs.
+When a statement describes a sequence of events using the pattern 'it is going to happen that [condition A] and, in the future [condition B] afterwards', translate it as a global implication: G(A -> F B).
+For statements describing a general rule where one condition leads to another, such as 'X and, as a consequence, Y', use the 'implies' operator (->) to represent the causal link, and enclose the entire rule within the 'globally' operator (G).
+When a statement uses 'as' or 'whenever' to introduce a condition that must eventually lead to a future state, translate it as a global implication where the condition is the antecedent and the eventual state is the consequent.
+"For natural language statements describing a future sequence of events, if the initial event is not explicitly guaranteed to occur, ensure the LTL formula includes a disjunctive clause representing the global negation of that initial event."
+"For statements where a condition is introduced by 'as a [condition]' or 'if [condition]' within the scope of a preceding event and governs a subsequent temporal property, translate it as a nested global implication: G([preceding event] -> G([condition] -> [temporal property]))."
+When a statement describes a sequence where an initial event is optional and introduced by phrases like 'first, at some point', ensure the LTL formula is a disjunction covering both the non-occurrence of the initial event and its occurrence followed by the subsequent event.
+When a global operator (G) is applied to an implication (P1 -> P2), and the consequent P2 is itself a conditional statement (e.g., 'if A then B') that represents a general rule or persistent requirement, ensure that P2 is also enclosed within a global operator (G), resulting in G(P1 -> G(A -> B)).
+When a natural language statement describes a general rule or a persistent condition (e.g., using 'when', 'whenever', 'always'), and it contains a nested temporal relationship like 'A after B' or 'A follows B', translate this nested relationship as a global implication, specifically 'B is always followed by A' (G(B -> F A)), rather than a single eventual occurrence (F(B & F A)).
+When a statement indicates that one condition or event always leads to or is a consequence of another, translate this persistent causal relationship using the 'Globally' operator (G) and 'Implication' (->).
+"If the natural language describes a condition or an implication that must hold at all times, the 'globally' operator should encompass the entire LTL expression."
+When a statement expresses that the occurrence of an event P implies the eventual occurrence of another event Q, translate it as G(P -> F Q).
+For statements describing a sequence of events 'P followed by Q', where Q must occur eventually after P, use the LTL form G(!P) | F(P & F Q).
+"For conditional statements that express a general rule or a property that must always hold, apply the 'globally' operator to the entire implication."
+When an 'if...then...' statement describes a general rule or a property that holds throughout the system's execution, ensure the entire implication is enclosed by the 'globally' operator.
+For sequential statements like 'A, and then B', if A's eventual occurrence is not explicitly guaranteed, use G(!A) | F(A & F B) to represent 'if A eventually occurs, then B eventually occurs after it'.
+When a statement describes that an event P, if it occurs, must be followed by event Q, such as 'first, sooner or later P, and then Q', translate this as a global implication: G(P -> F Q).
+"For statements indicating that an event or condition must eventually occur subsequent to another, such as 'after X, Y' or 'whenever X, Y', use the 'globally' operator (G) with an implication (->) where the first event/condition is the antecedent and the eventual occurrence of the second is the consequent."
+For statements describing a sequence where an initial event X is followed by a subsequent event Y (e.g., 'first, it will happen that X, and then, eventually, Y'), interpret this as a conditional eventuality: 'if X ever occurs, then Y eventually occurs after X'.
+When a condition is stated to hold 'after' another, and the natural language does not explicitly indicate an eventual occurrence (e.g., 'eventually', 'sooner or later', 'at some point'), use the 'globally' operator (G) for the subsequent state, rather than the 'eventually' operator (F).
+When a statement implies a conditional liveness property, such as 'eventually a condition is met, unless that condition is never met', ensure the LTL formula uses a disjunctive structure where one disjunct represents the condition never occurring, and the other represents the condition eventually occurring followed by any subsequent events.
+When an 'if...then' statement describes a general rule or a property that must always hold, the entire implication should be enclosed within the 'Globally' (G) operator.
+When a statement describes a condition that must eventually follow another condition, represent this as a global implication where the antecedent is the preceding condition and the consequent is the eventually occurring subsequent condition.
+When an eventual sequence 'P then Q' is described, if the overall condition is true even if P never occurs, ensure the LTL formula includes a disjunction to cover the non-occurrence of P.
+"When translating statements that describe an eventual sequence of conditions, ensure the LTL formula includes the alternative where the initial condition of the sequence never occurs."
+When a statement describes a sequence of conditions or consequences, particularly using phrases like 'and, as a consequence', translate these relationships using the implication operator (`->`) and determine if the conditions or consequences are meant to hold globally (`G`) or eventually (`F`) within their respective scopes, avoiding simple conjunctions (`&`) for such causal links.
+When a statement implies that an event or state (Q) will eventually occur every time another event or state (P) happens, use the form G(P -> F Q).
+For statements describing an event Y that must eventually occur following a condition X, such as 'Y after X' or 'whenever X, Y', use the global implication G(X -> FY).
+For statements structured as 'first, at some point X, and then, it is going to happen that Y', translate them as G(!X) | F(X & F Y).
+For conditional statements that describe a general system property or a rule that must hold throughout the system's execution, implicitly apply the 'G' (Globally) operator to the entire implication, even if 'always' or 'globally' are not explicitly stated.
+When a statement describes an event occurring 'after' or 'following' another, ensure the LTL formula uses a global implication, where the first event's occurrence eventually leads to the second.
+"For conditional statements that describe a general system property or rule, apply the 'Globally' (G) operator to the entire implication."
+For 'if A then B' statements that express a general rule or property, rather than a single event, enclose the entire implication (A -> B) within the 'Globally' (G) operator.
+When a statement describes that an event or state (X) must eventually occur as a consequence of another event or state (Y), often indicated by phrases like 'finally X after Y' or 'Y implies eventually X', use a global implication: G(Y -> F X).
+When 'finally' is used to describe a rule or a necessary consequence (e.g., 'finally, A and then B', or 'finally, if A then B'), translate it as a global implication (G(A -> F B)) rather than a single eventual occurrence (F(A & F B)).
+If a conditional statement describes a property that must always be true, such as 'if P then Q' or 'if P then eventually Q', apply the Global operator (G) to the entire implication.
+When translating 'sooner or later A and, eventually, B afterwards', use the LTL form G(!A) | F(A & F(B)).
+When a statement indicates that a condition must eventually occur subsequent to or whenever another condition is met, represent this as a global implication where the initial condition is the antecedent and the eventual subsequent condition is the consequent.
+When a statement describes a causal or consequential relationship where an event (P) must eventually lead to another (Q), and this relationship is a general property or guarantee (e.g., 'every P is followed by Q', 'P implies Q eventually', or phrases indicating a final established condition), use the 'response' pattern G(P -> F Q). This differs from asserting that a specific sequence of events will eventually occur, which uses F(P & F Q).
+For statements indicating that an event (A) must eventually occur after a trigger event (B), use the global implication G(B -> F A), even if 'at some point' is used to introduce the trigger.
+When a phrase describes a condition 'X' that, if true, always leads to 'Y eventually', such as 'after X, at some point Y' or 'whenever X, then eventually Y', translate it as G(X -> F Y) rather than F(X & F Y).
+When a conditional statement describes a general rule or a system invariant, apply the global operator to the entire implication.
+When a statement describes a general conditional relationship or a system property that must hold throughout execution, ensure the entire LTL formula representing that relationship is enclosed by the 'G' (Globally) operator, even if 'always' or 'globally' are not explicitly stated.
+When a statement describes a general rule or a recurring conditional relationship, such as 'as a condition, an event will happen' or 'whenever a condition, an event', ensure the entire implication is enclosed by the 'globally' operator (G).
+"For statements describing a general rule where an event Y must eventually follow an event X, use the global operator 'G' to encompass an implication 'X -> FY'."
+For conditional statements that express a general system property or a rule that must hold continuously, ensure the entire implication is within the scope of the 'Globally' (G) operator.
+When a statement describes a persistent relationship where one event or condition consistently leads to another, such as 'B eventually happens after A' or 'whenever A, B eventually occurs', and a global truth is implied by words like 'finally' or 'ultimately', use the global operator 'G' with an implication, for example, 'G(A -> FB)'.
+For statements implying a property that must hold universally or whenever a specific condition is met, enclose the corresponding LTL expression within the 'G' (Globally) operator.
+For statements indicating that the occurrence of an event or state (A) always necessitates the eventual occurrence of another event or state (B), use the LTL structure G(A -> F B).
+When a natural language statement describes a general rule or a persistent property, especially one involving an 'if...then...' structure, ensure the entire implication is enclosed within the 'Globally' (G) operator.
+If a statement describes a global property or a persistent conditional relationship, such as 'whenever X, eventually Y' or 'if X occurs, then Y eventually follows', prioritize the global operator 'G' and implication '->' to form G(X -> F Y), even if the statement begins with a temporal operator like 'eventually'.
+"For statements expressing that if a condition P holds at any point, then a condition Q must eventually hold afterwards, use the pattern G(P -> F Q)."
+When a statement describes a condition X that must eventually occur 'after' or 'following' another condition Y, and this implies a recurring or persistent relationship, translate it as a global implication (G(Y -> FX)).
+When a statement describes an event X occurring 'at some point' and being followed by event Y 'afterwards', translate it as G(!X) | F(X & F Y).
+For statements that express a general rule or a persistent property, such as 'if A then B' or 'whenever A, then B', ensure the entire resulting LTL formula is enclosed within the 'Globally' (G) operator.
+When a statement implies that a specific event or condition must always eventually follow another, use the global implication G(antecedent -> F consequent).
+When translating sequential events described by phrases like 'first X, and then Y', ensure the LTL formula correctly captures the conditional dependency, allowing for the possibility that X might never occur.
+When a statement uses the structure 'as [condition], [consequence]', implying that the consequence follows the condition over time, and the consequence is described as happening 'at a certain moment' or 'eventually', translate it as 'Globally (condition implies Eventually consequence)'.
+When a statement describes that an event X must occur after an event Y, such as 'X after Y' or 'X follows Y', use the global implication pattern G(Y -> F X) to represent that every occurrence of Y is eventually followed by X.
+For sequences introduced by 'first, finally X', formulate the LTL as an implication where the eventual occurrence of X is the antecedent for the subsequent events.
+"When natural language describes a sequence where one event occurs 'afterwards' or 'subsequently' to another, even if connected by 'and', ensure the LTL formula captures this temporal dependency, often using patterns like F(A & F B) or G(!A) | F(A & F B)."
+When a natural language statement describes an event that will eventually occur, followed by a description of another event that will occur 'afterwards' or 'at a certain moment' in relation to the first event, ensure that the subsequent event is represented within the temporal scope of the first event's eventual occurrence, rather than as an independent eventual occurrence.
+"For natural language statements expressing a general conditional rule, such as 'if a condition is met, then an outcome will occur', apply the 'globally' operator to the entire implication."
+For conditional statements that describe a rule or property that must hold continuously or at all times, enclose the entire implication within the 'Globally' (G) operator.
+"When a statement describes a general rule or a persistent implication that applies whenever a certain condition is met, such as 'as X, Y' or 'whenever X, Y', ensure the entire implication is enclosed by the 'G' (Globally) operator."
+For statements structured as 'sooner or later [condition P] and, sooner or later [condition Q] afterwards', interpret this as a global implication: G([condition P] -> F [condition Q]).
+For statements expressing a general rule or a universal condition (e.g., 'as either X or Y' implying 'whenever X or Y is true'), apply the 'globally' operator (G) to the entire LTL formula.
+When a statement describes a sequence of events where the fulfillment of later events depends on an earlier event that is described as 'sooner or later', ensure the LTL formula accounts for the scenario where the earlier event never occurs.
+For 'if...then' statements that describe a general system property or a continuous requirement, apply the 'globally' operator (G) to the entire implication.
+For statements indicating that an event must eventually follow another, such as 'after X, Y' or 'whenever X occurs, Y eventually follows', use the global implication G(X -> FY).
+Ensure that temporal operators like 'G' (always) and 'F' (eventually) are applied to the specific sub-formulas they modify, even when nested within other temporal or logical constructs.
+When a conditional statement describes a general rule or a persistent system property, enclose the entire implication within the 'Globally' operator.
+For statements describing an event A that is eventually followed by an event B, ensure the LTL formula uses the eventual response pattern: G(!A) | F(A & F B).
+When a statement uses the structure 'sooner or later [first part] and, sooner or later [second part] afterwards', where the second part is contingent on the first, ensure the LTL formula is `G(!(first part)) | F((first part) & F (second part))`.
+When a conditional statement describes a general system rule or invariant, the entire implication should be enclosed within a global operator (G), even if it does not explicitly begin with 'always' or 'globally'.
+When a statement describes a condition that, if true, guarantees a future event, ensure the LTL formula uses the 'globally' operator (G) to express that this guarantee always holds, and an 'implication' operator (->) to link the condition to the 'eventually' operator (F) for the guaranteed event.
+When a consequence in a conditional statement uses phrases such as 'under no condition' or 'never' to describe an absence, ensure the 'globally' operator is applied to the negation of the described state.
+When a statement describes a persistent state or condition that implies an eventual future event, use the global implication structure 'G(condition -> F(event))'.
+When a statement uses 'implies' to describe a general system rule or a property that must always hold, rather than a one-time conditional event, ensure the entire implication is enclosed by the global operator (G).
+When a statement describes a sequence of events where the first event is introduced by 'eventually' and the second event is introduced by 'eventually afterwards', ensure the formula captures that the property is satisfied if the first event never occurs.
+When a statement implies that a condition must 'finally' or 'eventually' occur, and the overall property is satisfied if that condition never occurs, ensure the LTL formula is a disjunction: the global negation of the condition OR the eventual occurrence of the condition followed by its subsequent requirements.
+When a statement describes a sequence of events using phrases like 'it is going to happen that X and then Y afterwards', interpret the initial event X as a precondition for Y, rather than a guaranteed future occurrence of X itself.
+For phrases like 'it will not happen that' or 'never' indicating a persistent future absence, use the `G` operator on the negated condition.
+"For conditional statements that describe a general rule or a persistent relationship, such as 'if A then B' or 'whenever A, B occurs', apply the 'Globally' (G) operator to the entire implication."
+When a statement describes a general rule or a universal implication, such as 'A implies B' or 'whenever A then B', the 'G' operator should encompass the entire logical expression to signify its global validity.
+For statements expressing that the occurrence of a condition P necessitates the eventual occurrence of condition Q, use the LTL pattern G(P -> F Q).
+When a statement describes an event P and a subsequent event Q that must occur 'afterwards' or 'subsequently', interpret the relationship as a conditional eventual guarantee (if P happens, then Q eventually happens), not a concurrent eventual occurrence.
+"For natural language statements expressing a general conditional rule, such as 'if A then B' or 'whenever A, B', translate them as a global implication G(A -> B)."
+When a natural language statement describes a general rule or a persistent condition that, if met, leads to a subsequent event, use the global operator (G) combined with an implication (->) to express that the condition always implies the consequence.
+When a statement describes a general property where one event always leads to another eventual event (e.g., 'X always eventually follows Y', or 'eventually X after Y' implying a general rule), use the 'globally' operator (G) with an implication (->) (G(Y -> F X)) instead of a top-level 'eventually' (F).
+When a statement describes a general rule where an event or condition (X) is always followed by another event or condition (Y) eventually, such as 'Y after X' or 'whenever X, then eventually Y', use the pattern G(X -> FY).
+For statements describing a rule or a recurring dependency where a consequence follows a condition, ensure the entire implication is universally quantified with the global operator (G).
+When a statement describes an eventual outcome that is contingent upon a preceding event, ensure the LTL formula expresses a global implication where the preceding event leads to the eventual outcome.
+For statements indicating an event A occurs 'at some point' and is followed by event B 'afterwards', if the property holds even if A never occurs, use the form 'Globally not A OR Eventually (A AND Eventually B)'.
+For phrases like 'A involves that B' or 'B after A' when they describe a general rule or a persistent dependency, use the global operator 'G' to indicate an enduring relationship, and apply this principle recursively for nested conditions.
+"When a statement implies that a condition-consequence relationship holds throughout the system's execution or whenever the condition is met, enclose the entire implication within the global operator (G)."
+"When a statement describes a sequence of events starting with 'first, it is going to happen that P', followed by 'and then, finally, Q', ensure the LTL formula is G(!P) | F(P & F Q)."
+For statements describing a sequence of events like 'first A, then B', translate them as 'if A eventually occurs, then B must eventually occur after A', using the implication operator.
+When a statement describes a sequence 'first X, and then Y', ensure the LTL formula captures the conditional relationship: if X eventually occurs, then Y must eventually occur after X.
+For statements where the antecedent describes a general or persistent state, such as those introduced by 'as both X and Y' or 'whenever', the entire implication should be enclosed within the 'G' (Globally) operator.
+For statements describing a sequence of events, such as 'first A, and then B', where the occurrence of A is introduced by phrases like 'it is going to happen' or 'it will happen', interpret the entire statement as an implication: 'if A occurs, then B occurs subsequently'. This translates to G(!A) | F(A & F B).
+"If a conditional statement 'if A then B' represents a general system property that must always be true, then the entire implication (A -> B) must be universally quantified with the 'Globally' operator."
+When the natural language describes a general, always-true property or implication, ensure the entire LTL formula is universally quantified with the 'G' operator.
+When an 'if-then' statement expresses a general system property or a rule that must always hold, ensure the entire implication is enclosed by the 'globally' operator (G).
+When a condition is described as something that 'should not happen', 'must never occur', or is 'forbidden', translate it as the 'globally' operator applied to the negation of that condition.
+For conditional statements that express a general rule or property (e.g., 'if A then B'), ensure the entire implication is globally quantified (G(A -> B)).
+When 'at some point' introduces a condition followed by another, interpret it as a global implication where the first condition triggers the eventual occurrence of the second, rather than a guaranteed eventual sequence.
+For conditional statements that express a general system property or a rule that must hold continuously, such as 'if X then Y', ensure the entire implication is enclosed by the 'G' (Globally) operator.
+For conditional statements that describe a general rule or a persistent property, the entire implication must be enclosed by the global operator.
+"When an 'if...then...' statement describes a general rule or a property that must always be true, apply the 'G' operator to the entire implication."
+When a statement describes a sequence where the initial event is introduced as a potential occurrence, such as 'first, at some point in time X, and then Y', translate it as 'Globally (X implies Eventually Y)'.
+For statements that express a general rule or an invariant, where an 'if-then' relationship must hold at all times, apply the global operator (G) to the entire implication.
+For statements expressing a general rule or a persistent conditional relationship, such as 'if A then B' or 'whenever A, then B', ensure the entire implication is universally quantified with the 'G' (Globally) operator.
+When a statement implies that if an event (A) occurs, then another event (B) will eventually follow, use the LTL pattern `G(!A) | F(A & F B)`.
+When a statement describes a general system property or a rule that must hold true at all times, and is phrased as a conditional (e.g., 'if P then Q'), ensure the global operator (G) encompasses the entire implication (G(P -> Q)), even if Q itself contains temporal operators.
+For conditional statements that express a general system rule, such as 'if A then B', ensure the entire implication is enclosed within the 'G' operator.
+If the natural language describes a general property or rule, such as 'X involves that Y' or 'X means that Y', the entire LTL formula should be enclosed by the global (G) operator.
+When a statement indicates that an event or condition (A) must occur 'after' or 'following' another event or condition (B), express this as a global implication: 'G(B -> FA)'.
+For statements where an event Q must eventually follow an event P, but only if P eventually occurs, and the statement is true if P never occurs, use the form G(!P) | F(P & F Q).
+When a statement describes a recurring dependency where one condition or event always follows another, use the global operator (G) with an implication (->) where the preceding condition leads to the eventual occurrence (F) of the subsequent condition.
+For sequences described as 'first X, and then eventually Y', ensure the LTL formula is G(!X) | F(X & F Y) to correctly capture the conditional nature of the sequence.
+When a statement begins with 'it is going to happen that P' and describes subsequent events, formulate the LTL as an implication where 'F P' is the antecedent.
+For conditional statements that express a general, persistent relationship, ensure that the global operator encompasses the entire implication, even when the temporal operator is grammatically placed within the consequent.
+When a statement describes a sequence of events using the pattern 'at some point in time P and, finally, Q afterwards', translate it as 'G(!P) | F(P & F Q)'.
+For statements implying that if an event P occurs, another event Q will eventually follow, even if P is introduced with 'at some point', use the global implication G(P -> F Q).
+For 'if A then B' statements representing general rules or persistent conditions, if no other temporal operator explicitly scopes their validity, apply the 'Globally' operator to the entire implication.
+For statements where a condition (e.g., 'as X', 'when X', 'if X') must always eventually lead to a specific outcome, use a global implication where the condition implies the eventual outcome.
+When a statement describes an eventual occurrence of a first condition followed by an eventual occurrence of a second condition, and the first condition is introduced by 'sooner or later' while the second is linked by 'afterwards', interpret the entire statement as a global response property, meaning 'Globally, if the first condition occurs, then the second condition eventually occurs from that point'.
+When a statement uses 'first, eventually' to describe an event P, followed by a subsequent event Q, interpret this as a conditional: if P eventually occurs, then Q must eventually follow, represented by G(!P) | F(P & F Q).
+When a statement describes a sequence 'first X, and then eventually Y', ensure the LTL formula captures that Y eventually follows X if X occurs, without mandating X's occurrence.
+For statements describing that an event must eventually follow another event as a universal consequence, use the pattern G(antecedent -> F consequent).
+When a statement describes a conditional property that must hold throughout the system's execution, such as 'if A then B' or 'whenever A, B occurs', enclose the entire implication within the 'Globally' (G) operator.
+When a statement describes a persistent relationship where one event or state always leads to another future event or state, such as 'X after Y' or 'if Y then eventually X', translate it using a global implication of the form G(Y -> F X).
+When a statement describes a future event X followed by 'and, in the future Y afterwards', represent this as 'G(!X) | F(X & F Y)' to indicate that if X occurs, Y will eventually follow.
+For statements indicating that a condition must always hold after another condition occurs, such as 'after A, always B', use the global implication G(A -> G(B)).
+For statements describing an eventual sequence using 'sooner or later' for the initial event and 'in the future...afterwards' for the subsequent event, ensure the LTL formula includes a disjunct representing the global negation of the initial event.
+When a statement implies an eventual occurrence of a condition P followed by a subsequent condition Q, such as 'at a certain moment P and then Q afterwards', translate it using the pattern 'G(!P) | F(P & F Q)'.
+When a statement implies that the eventual occurrence of a condition P guarantees the eventual occurrence of another condition Q at a later time, even if P is introduced with phrases like 'it will happen that', use the LTL pattern G(!P) | F(P & F Q).
+For statements structured as 'sooner or later A and B afterwards', where A is an initial event and B is a subsequent event, translate this as a global implication: G(A -> F(B)).
+When a statement describes a necessary future consequence of a preceding event, use a global implication (G(preceding_event -> F future_consequence)) to capture this enduring dependency.
+For statements expressing that an event must eventually occur after a specific condition is met, such as 'sooner or later X after Y', always use the global implication pattern G(Y -> F X).
+For statements where an eventual condition X, introduced by phrases like 'sooner or later', satisfies the entire property if X never occurs, include `G(!X)` as a disjunct in the LTL formula.
+When a statement implies that if a specific event P ever occurs, then another event Q must eventually follow, use the structure `G(!P) | F(P & F Q)`.
+"When natural language describes a sequence of events where one event must occur after another, ensure the LTL formula captures this temporal dependency rather than treating them as independent concurrent eventualities."
+For statements where a condition is described as holding 'after' another, if no explicit 'eventually' or 'at some point' is used, apply the 'globally' operator to the consequent.
+"When a condition 'involves', 'implies', or 'ensures' a temporal property, and that property is a persistent rule, enclose the temporal property within a 'globally' (G) operator."
+When a statement describes a sequence where a first event must be followed by a second event, and the property is satisfied if the first event never occurs, ensure the LTL formula is a disjunction of the first event never occurring and the first event occurring and being eventually followed by the second.
+When a statement describes an event A and then an event B that occurs 'afterwards' or 'subsequently' to A, interpret this as a conditional temporal relationship, meaning 'if A occurs, then B must occur afterwards', which is typically expressed as G(A -> F B) or its equivalent G(!A) | F(A & F B).
+When a statement describes an eventual occurrence of a condition followed by another condition that must occur after the first, ensure the LTL formula correctly represents that the property holds even if the first condition never occurs.
+If the natural language describes a general rule, a continuous property, or a condition that holds universally, ensure the corresponding LTL formula is enclosed by the 'Globally' (G) operator.
+For statements expressing that an eventual condition Y must always occur after or whenever a condition X is met, use the global implication G(X -> FY).
+When a statement describes an event Q that must occur 'afterwards' or 'subsequently' relative to an event P, even if connected by 'and', translate this as a response property: G(!P) | F(P & F Q).
+When a global temporal operator (e.g., 'eternally', 'always') governs a statement of the form 'X after Y', ensure that 'X' is interpreted as holding globally from the moment 'Y' occurs, not merely eventually.
+"For conditional statements that express a general rule or a continuous requirement, such as 'if X then Y', ensure the entire implication is enclosed within the 'Globally' (G) operator."
+When a statement implies 'whenever a condition X is met, a consequence Y follows', represent it as a global implication G(X -> Y).
+When a statement describes a general rule where one event must eventually follow another, use the `Globally` operator (`G`) to indicate the rule's persistence, combined with an `Implication` (`->`) and an `Eventually` operator (`F`), to correctly capture the conditional eventual relationship.
+When a conditional statement expresses a general system property or a rule that must hold throughout execution, enclose the entire implication within a 'Globally' operator.
+For statements expressing a general implication or a universal truth, such as 'a [condition] implies that [consequence]', ensure the entire implication is scoped by the 'globally' operator.
+For statements describing a sequence 'first X, and then Y', ensure the LTL formula captures that the statement is true if X never occurs, or if X occurs and is eventually followed by Y.
+For statements describing a sequence of events like 'first, at some point a condition holds, and then another condition holds', ensure the LTL formula accounts for the possibility that the first condition might never occur.
+When a statement describes a sequence where a first event P is followed by a second event Q 'afterwards' or 'subsequently', and implies that Q is a necessary eventual consequence of P, translate it as a global implication G(P -> F Q), even if the statement begins with 'eventually' or 'at some point'.
+When a statement describes an eventual sequence 'eventually P and then eventually Q', if the occurrence of P is not a definite assertion, translate it as 'if P eventually occurs, then P is followed by Q'.
+When a statement describes a sequence where the first event is not strictly required to occur, but if it does, a second event must follow, use the pattern G(!P) | F(P & F(Q)).
+When a statement describes a general rule where the occurrence of a condition (P) at any time implies that an event (Q) will eventually follow, use the form G(P -> F Q).
+When a statement describes a rule that must always hold such that if a condition X occurs, then a condition Y must follow, translate it using the global operator 'G' and an implication '->' as G(X -> Y).
+If a statement describes a condition that acts as a continuous or recurring trigger for a future event, ensure the entire implication is universally quantified with the 'globally' operator (G).
+For statements describing an event A that is eventually followed by an event B, ensure the LTL formula correctly represents that if A never occurs, the condition is met.
+When a statement describes a persistent conditional relationship, such as 'as a [condition] then at some point a [event] afterwards', ensure it is translated as a nested 'globally' operator containing an implication, for example, G([condition] -> F [event]).
+For statements describing a sequence initiated by 'first, eventually' or similar phrasing, ensure the LTL formula accounts for the possibility that the initial event never occurs by including a disjunction with its global negation.
+When a statement uses 'finally' to describe a sequence of events (e.g., 'finally, A and then B afterwards'), and the statement is satisfied if the initial event (A) never occurs, ensure the formula represents 'A never occurs OR A eventually occurs and then B eventually occurs afterwards'.
+For statements describing an event B occurring 'after' an event A, especially when implying a general rule or persistent dependency (e.g., 'at a certain moment B after A'), use the global implication G(A -> F(B)).
+When a conditional statement describes a general system property or rule, such as 'if A then B', apply the 'G' (Globally) operator to the entire implication unless a specific temporal scope is explicitly stated.
+When a natural language statement describes a sequence of events where the initial event is a prerequisite for the subsequent events, but not necessarily guaranteed to occur, formulate the LTL as a conditional implication where the eventual occurrence of the initial event is the antecedent.
+For natural language statements that express a general rule, a persistent condition, or an implication that must always hold, such as 'A implies B' or 'if A then B', apply the 'globally' operator (G) to that specific implication or rule.
+For statements describing a general rule where an event 'A' is followed by a condition 'B' that is stated to always hold, such as 'after A, B always holds', use the structure G(A -> GB) to signify that 'always, if A occurs, then B always holds from that point onwards'.
+If a conditional statement expresses a rule that must hold true at all times, apply the 'Globally' operator to the entire implication.
+When 'and' connects two future events and a temporal dependency is indicated by words such as 'afterwards', 'then', or 'subsequently', ensure the LTL formula captures the sequential or conditional relationship, rather than a simple conjunction of independent eventualities.
+When a statement describes a general rule or a persistent conditional relationship between events or states, such as 'if A then B', ensure the entire implication is enclosed by the 'G' (Globally) operator, even if 'always' or 'globally' are not explicitly mentioned.
+"When a natural language statement describes a general system property or a rule that is expected to hold continuously, apply the 'G' (Globally) operator to the entire LTL formula, even if 'always' or 'globally' are not explicitly mentioned."
+For statements implying that an event P, if it ever occurs, necessitates a subsequent event Q, even when phrased with 'at some point in time', use 'G(P -> F Q)'.
+When a statement describes an initial condition followed by 'and, as a consequence' or similar phrases introducing a global or temporal rule, ensure the initial condition is interpreted as a global antecedent for the entire subsequent rule, resulting in a nested global implication structure.
+When a statement expresses a condition or rule that must be true at every moment, ensure the global operator (G) encloses the entire logical expression representing that rule, even if the natural language phrasing places temporal words within a clause.
+When a statement describes an event P that must eventually be followed by event Q, ensure the LTL formula captures the full scope of this dependency, including the case where P never happens.
+When a statement describes a sequence of events, such as 'first A, and then B', if the initial event A is not explicitly stated as a certainty, interpret the statement as a conditional: 'if A eventually occurs, then B must eventually occur after A'.
+For statements describing a general system property or a rule that must always be true or always hold whenever its conditions are met, apply the 'Globally' (G) operator to the entire LTL formula representing that property or rule.
+When the phrase 'never' is used to describe a condition, translate it using the global negation operator (G!) applied to that condition, ensuring its scope is correctly nested within the overall formula.
+When a statement indicates that an event must eventually occur after or contingent upon another event, translate it using a global implication, where the preceding event is the antecedent and the eventual subsequent event is the consequent, typically in the form G(antecedent -> F consequent).
+When a statement describes a sequence 'first event and, eventually, second event afterwards' introduced by 'it is going to happen that', interpret it as a conditional property where the second event must follow the first if the first ever occurs.
+For statements indicating that an event (X) must eventually follow every occurrence of another event (Y), use the global implication G(Y -> F X).
+When a sequence 'P then Q' is described where P acts as a trigger for Q but is not explicitly guaranteed to occur, use `G(P -> F Q)` to represent that Q must eventually follow if P occurs.
+If the natural language describes a general rule or a condition that, whenever it occurs, leads to a subsequent event, ensure the entire implication is enclosed by the 'globally' operator.
+When a natural language statement describes a sequence of events where an initial event 'A' is introduced with a future-tense phrase like 'it is going to happen that A', followed by 'and then B', the LTL formula should be structured as 'either A never occurs, or A occurs and then B eventually occurs after A'.
+For sequences described as 'first X, then Y', if X is not guaranteed to occur but its eventual occurrence implies Y, use the LTL pattern `G(!X) | F(X & F Y)`.
+When a phrase like 'as X' or 'whenever X' introduces a condition for a subsequent temporal property Y, translate it as G(X -> Y).
+For statements like 'at some point [condition A] and [condition B] afterwards', ensure the LTL formula is constructed to mean 'either condition A never occurs, or condition A occurs and condition B follows'.
+When a statement describes a sequence of events 'X, and then Y', if X is not explicitly stated as an absolute certainty, use the conditional form G(X -> F Y).
+When a statement describes a future event contingent on a preceding event, ensure the LTL formula uses a disjunction of the negation of the preceding event with the future occurrence of both events in sequence.
+When a statement describes a general property or a rule that must hold true at any point in time, such as 'if X then Y' or 'X implies Y', ensure the entire LTL formula is enclosed by the global operator 'G'.
+When a phrase like 'every time X then Y' or 'always if X then Y' appears, it should be translated as a global implication `G(X -> Y)`, not as a global condition `G X` followed by an implication `G X -> Y`.
+When a statement describes a general dependency where an event or state (X) must eventually follow another event or state (Y), such as 'X after Y' or 'if Y then X eventually', use the global implication pattern G(Y -> F(X)).
+When a statement describes a persistent relationship where a condition (A) always leads to an eventual consequence (B), use the LTL pattern G(A -> F B).
+"When a statement describes an eventual sequence of events, such as 'eventually A and then eventually B afterwards', and the initial event A is not explicitly guaranteed to occur, formulate the LTL to include the possibility that A never occurs, typically as 'Globally not A OR Eventually (A and Eventually B)'."
+For statements describing a sequence of events like 'it is going to happen that A and, finally, B', where B is a future event, translate this as 'Globally, if A occurs, then eventually B occurs afterwards', which is G(A -> F B).
+When 'implies' is used to state a general rule or a property that must always hold, ensure the entire LTL formula is enclosed within the 'globally' operator.
+When a statement describes that an event X must eventually occur subsequent to another event Y, such as 'X after Y' or 'X following Y', represent this as a global implication: G(Y -> FX).
+"For statements describing a general rule or a property that must always hold, apply the 'Globally' operator to the entire LTL formula."
+For statements structured as 'at some point X and, finally, Y afterwards', translate them to G(X -> F Y).
+For statements describing an event A followed by event B, if the property holds even if A never occurs, use G(!A) | F(A & F B).
+For conditional statements that describe a general system property or rule, such as 'if A then B', ensure the entire implication is enclosed by the 'G' (globally) operator.
+When a statement describes a property that must hold true whenever a certain condition is met, such as 'after a condition, an event eventually occurs', use a global implication (G (condition -> F (event))) to represent this conditional guarantee.
+For statements describing a general rule where a condition must always be followed by an eventual outcome, such as 'after X, Y eventually' or 'whenever X, Y eventually', translate this as 'G(X -> F Y)'.
+When a statement describes an event X occurring 'after' an event Y, and this relationship is a general property that must always hold, use the form G(Y -> F X).
+When a statement indicates that an event or condition Y must eventually occur subsequent to every occurrence of an event or condition X, translate this as G(X -> F Y).
+When a statement describes a future event P that, if it occurs, must be followed by another future event Q, without asserting P's guaranteed occurrence, use the LTL pattern G(!P) | F(P & F Q).
+For statements where a condition consistently leads to an eventual consequence, use the 'Globally' operator to enclose an 'Implication' from the condition to the 'Eventually' operator applied to the consequence.
+For statements expressing a general rule or a system property that must hold true throughout execution, such as 'if A then B', ensure the entire LTL formula representing the rule is enclosed within the 'globally' (G) operator, even if 'always' is not explicitly stated.
+For sequential statements like 'first P, then Q' or 'P happens, and then Q', ensure the LTL formula is structured as G(P -> F Q).
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

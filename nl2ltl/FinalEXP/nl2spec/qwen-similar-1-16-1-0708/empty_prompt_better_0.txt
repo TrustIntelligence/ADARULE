@@ -1,0 +1,32 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For conditions that must hold immediately after another condition, use the "next" operator followed by the condition, ensuring that the sequence of events is accurately represented in the LTL formula.
+For conditions that must hold continuously, use the globally (G) operator to encapsulate the entire condition, ensuring that all parts of the condition are maintained over time.
+For statements indicating that one condition must precede another, use the "until" operator to capture the temporal relationship between the two conditions.
+For conditions that must hold at specific intervals, use nested X operators to specify the exact timing, ensuring that the sequence of negations and affirmations correctly reflects the interval pattern.
+For statements indicating a condition does not hold for a limited number of timestamps, use the globally operator combined with a sequence of next operators to specify the exact number of timestamps.
+For conditions that must always hold, use the globally (G) operator to encapsulate the entire condition, ensuring that the temporal logic reflects the persistent nature of the requirement.
+For statements indicating that after one event occurs, another event will never occur, use the structure G(event1 -> X G(!event2)).
+For conditions that must hold from the next state onward, use the "X" operator followed by the appropriate temporal operator to specify the timing of the condition.
+For conditions that must occur before another, use the "until" operator with the preceding condition on the left and the subsequent condition on the right.
+For conditions that must hold within a specific number of steps, use the "next" operator (X) for each step required, ensuring that the condition is met at each specified step.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

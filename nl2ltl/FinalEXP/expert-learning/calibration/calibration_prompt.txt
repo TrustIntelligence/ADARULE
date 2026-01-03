@@ -1,0 +1,38 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+When translate "every time", "always", "all the time", use  G;
+When translate "never", use  G!;
+When translate "at certain moment", "eventually", "in the future" , "sooner or later", use  F;
+When expressing "both A and B" or A and B will happen together at some moment, use A ∧ B;
+When translate  "A or B holds"  or at some moment at least one of  A , B will be true , use A | B;
+When expressing "until", use U;
+When an action (e.g. "go to", "pick up") is applied to an AP, it means AP will happen , or AP is True;
+When translete "Keep returning to a", use	G F a ;
+"A and B both hold"  translates to A & B;
+When translete "Do not enter a before reaching b", use !a U b;
+When translete "First a, then b, then c",use F (a & F (b & F c));
+When a, b, c are happened in some order, use  F (a & F (b & F c));
+When translete "Avoid X until Y", use  !X U Y;
+All the sentence is a description about a robot's moving sequence;
+When translete "Do X to achieve Y and then stay in Z", use  F (X & Y & G Z);
+When translete "Eventually do X and stay there while avoiding Y until Z", use F (X & G X) & (!Y U Z);
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

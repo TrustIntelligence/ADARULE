@@ -1,0 +1,32 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+For statements involving "some point" and "beforehand," ensure that the "until" operator (U) enforces the second condition (AP2) to hold strictly before the first (AP1) by explicitly negating AP1 in the right-hand side of U (e.g., (!AP1 U (AP2 & !AP1))), and verify that the implication (->) correctly links the eventual occurrence of AP1 to this precondition.
+For statements involving "every N timestamps," ensure that the LTL formula enforces the exact interval by using nested X (next) operators combined with logical OR (|) to cover all intermediate states where the condition must not hold, and explicitly specify the absence of the condition in all states between occurrences.
+For statements involving "at most N times," ensure that the negation of a sequence of nested "eventually" operators is used, where each nested level corresponds to one occurrence, and the total nesting depth matches N to correctly enforce the limit on occurrences, while properly negating the entire sequence to ensure the condition does not exceed N times.
+For statements involving "whenever" with negated conjunctions, ensure that the negation is applied to the entire conjunction (e.g., "!(A & B)") rather than negating individual propositions (e.g., "!A & !B"), and use implication (->) to correctly link the negated condition to the eventual outcome.
+For statements involving "once X happened, Y won't happen again," ensure that the implication (->) links X to the global absence (G) of Y starting from the next state (X), and use G(X -> X G(!Y)) to enforce that Y is forbidden immediately after any occurrence of X.
+For statements involving "followed by," ensure to distinguish between immediate succession (using X) and eventual occurrence (using F), and verify whether the context requires strict sequencing (X) or allows for intermediate states (F).
+For statements involving "both A and B" with temporal qualifiers like "eventually," ensure that the temporal operator is applied to each atomic proposition individually (e.g., "F(A) & F(B)") rather than combining them under a single temporal operator (e.g., "F(A & B)").
+For statements involving "next N steps," ensure that the "next" (X) operator is nested to cover all required future states without skipping any, and use logical OR (|) to combine intermediate states where the condition may hold, while maintaining strict sequencing by enforcing the condition within the specified steps.
+For statements involving "eventually A and B," ensure that the temporal operator is applied to the conjunction of the propositions (e.g., "F(A & B)") when both must hold simultaneously, and to individual propositions (e.g., "F(A) & F(B)") when they can hold at different times.
+For statements involving "only if" or "can only happen if," ensure that the "until" operator (U) is used to correctly represent the temporal dependency where the first condition (AP1) must not occur until the second condition (AP2) has occurred, and properly group the negated condition (!AP1) with parentheses to avoid ambiguity in operator precedence.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH

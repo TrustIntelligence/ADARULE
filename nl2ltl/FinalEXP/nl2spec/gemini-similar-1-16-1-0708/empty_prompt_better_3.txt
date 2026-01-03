@@ -1,0 +1,31 @@
+Task:
+Translate natural language (NL) sentences into Linear Temporal Logic (LTL) formulas accurately. Your answers always need to follow the output format.
+
+Rules:
+The converted formula should only contain atomic statements and operators.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence). 
+G means "globally": G a indicates that a is true in all future states.
+F means "finally": F a indicates that a will eventually be true in some future state.
+X means "next": X a is true if a is true in the next state.
+U means "until": a U b is true if a remains true until b becomes true.
+R means "release": a R b means b must be true until the moment when a is true and b is true. Once a is true, b can no longer be true. If a is never true, then b must always remain true.
+Remember especially that the brackets match, we stipulate that each atomic formula is followed by a space. 
+Do not change atomic propositions in NL.
+
+
+Guidelines:
+"When a statement expresses a conditional relationship, such as 'If A, then B', ensure that the full LTL translation of condition A, including any temporal operators, forms the antecedent of a logical implication (`->`) whose consequent is the LTL translation of B."
+When a statement implies a maximum duration for which a property can hold, or a minimum interval between its occurrences, translate it using a disjunction of negated next-state operators, such that 'P can only hold every N timestamps' becomes G(P -> (X!P | X X!P | ... | X^N!P)).
+When a statement describes an atomic proposition holding 'at most N timestamps', interpret this as a constraint on *consecutive* occurrences. If the statement is negated, such as 'not P holds at most N timestamps', translate it to an 'Eventually' (F) operator applied to a *conjunction* of the proposition and its next-state applications up to X^(N-1), avoiding disjunctions or the 'Globally' (G) operator.
+"When a statement describes a persistent state that applies *after* a triggering event, such as 'Once A happened, B won't happen again' or 'After A, B will always be true', use the 'Next' operator (X) to precede the 'Globally' operator (G) for the persistent condition."
+When a natural language phrase like 'is followed by' or 'after' denotes an immediate temporal succession, always translate the subsequent event using the 'Next' operator (X), and never the 'Eventually' operator (F), as 'F' implies an arbitrary future occurrence, not direct succession.
+When 'both' introduces conditions that are subject to a temporal operator like 'eventually' or 'always', ensure the logical AND combining these conditions is applied after the temporal operator has been applied to each condition individually.
+When a condition must hold 'in the next N steps', express it as a disjunction of the condition holding at the current state and all subsequent states up to X^(N-1).
+When a statement indicates that a combination of conditions (e.g., 'A and B', 'A or B') does not hold, apply the negation to the entire combined condition, not to each individual condition.
+When a statement expresses that an event A is conditional on a prior occurrence of event B, such as 'A can only happen if B happened before', translate it to an LTL formula where A cannot occur until B has occurred, using the Until operator in the form !A U B.
+<guidelines>
+
+Please response in plain text format. DO NOT use markdown, latex or any other formats.
+Use standard LTL syntax and operators: G (globally), F (eventually), X (next), U (until), R (release), ! (negation), & (conjunction), | (disjunction), -> (implication), <-> (equivalence).
+Please response in the following format, and replace the '[LTL formula]' with the LTL formula translated from the natural language sentences:
+So the final LTL translation is: [LTL formula].FINISH
